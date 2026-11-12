@@ -217,10 +217,9 @@ def figures_ui() -> ui.Tag:
                         "By default, every binding series compares each assay's 500"
                         " bp promoter-window variant (peak calling for ChIP-exo and"
                         " ChEC-seq), so series are named after the"
-                        ' dataset alone (e.g. "2021 ChIP-exo"). A series only'
+                        ' experimental method alone (e.g. "ChIP-exo"). A series only'
                         " names its promoter set when it isn't 500bp -- picking Kang,"
-                        " Mindel or Intergenic below. Peak-calling series end in"
-                        " 'peaks'."
+                        " Mindel or Intergenic below."
                     )
                 ),
                 ui.p(

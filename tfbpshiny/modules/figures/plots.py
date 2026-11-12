@@ -720,6 +720,7 @@ def agreement_curve_figure(
     """
     fig = go.Figure()
     colors = _pair_colors(list(df["pair"].unique()))
+    short = method_labels(list(df["pair"].unique()))
     for pair in sorted(df["pair"].unique()):
         sub = df[df["pair"] == pair].sort_values("top_n")
         fig.add_trace(
@@ -727,10 +728,10 @@ def agreement_curve_figure(
                 x=sub["top_n"],
                 y=sub["log2_enrichment"],
                 mode="lines+markers",
-                name=pair,
+                name=short[pair],
                 line=dict(width=3, color=colors[pair]),
                 marker=dict(size=8, color=colors[pair]),
-                hovertemplate=f"{pair}<br>N=%{{x}}<br>%{{y:.2f}}<extra></extra>",
+                hovertemplate=f"{short[pair]}<br>N=%{{x}}<br>%{{y:.2f}}<extra></extra>",
             )
         )
     if half_life is not None and not df.empty:

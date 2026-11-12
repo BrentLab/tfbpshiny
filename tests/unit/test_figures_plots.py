@@ -234,6 +234,30 @@ def test_box_labels_are_short_but_colours_still_follow_the_full_label() -> None:
     assert [t.marker.color for t in fig.data] == ["#E64B35", "#7B4F9E"]
 
 
+def test_figure_6_curve_legend_uses_method_only_names_in_the_same_colours() -> None:
+    """Line-plot legend entries match the box labels; colours follow the full pair."""
+    from tfbpshiny.modules.figures.plots import _pair_colors, agreement_curve_figure
+
+    pair = "2025 ChEC-seq peaks vs 2021 ChIP-exo peaks"
+    other = "2026 Calling Cards vs 2025 ChEC-seq peaks"
+    df = pd.DataFrame(
+        {
+            "pair": [pair] * 3 + [other] * 3,
+            "top_n": [10, 20, 30] * 2,
+            "log2_enrichment": [3.0, 2.0, 1.0, 4.0, 3.0, 2.0],
+            "regulator_locus_tag": ["R"] * 6,
+        }
+    )
+    fig = agreement_curve_figure(df, half_life=10)
+    colours = _pair_colors([pair, other])
+    lines = {t.name: t.line.color for t in fig.data if t.yaxis != "y2"}
+    assert lines == {
+        "ChEC-seq vs ChIP-exo": colours[pair],
+        "Calling Cards vs ChEC-seq": colours[other],
+    }
+    assert any(t.name == "weight (half-life 10)" for t in fig.data)
+
+
 def test_pair_box_figures_show_short_labels_in_figure_6_colours() -> None:
     """Figures 6 and 10 label each box by method only; pair colours are unchanged."""
     from tfbpshiny.modules.figures.plots import (
