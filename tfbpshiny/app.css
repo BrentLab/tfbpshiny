@@ -156,9 +156,30 @@
     align-items: center;
 }
 
+.workspace-centered > h1 {
+    text-align: center;
+    /* Bootstrap's h1 size (calc(1.375rem + 1.5vw), 2.5rem from 1200 px) less 15%. */
+    font-size: calc((1.375rem + 1.5vw) * 0.85);
+}
+
+@media (min-width: 1200px) {
+    .workspace-centered > h1 {
+        font-size: 2.125rem;
+    }
+}
+
+/* Descriptive prose is flush left; titles stay centred. Titles and prose share a
+   box that fills the column but stops at the width of a row of three figure panels
+   (3 x 420 px plus two 24 px gaps), so lines stay readable in a wide window. */
 .workspace-centered > h1,
 .workspace-centered > .sidebar-text {
-    text-align: center;
+    align-self: center;
+    width: 100%;
+    max-width: 1308px;
+}
+
+.workspace-centered > .sidebar-text {
+    text-align: left;
 }
 
 /* --- Intersection matrix ------------------------------------------------ */
@@ -460,6 +481,10 @@
     overflow-x: auto;
     overflow-y: hidden;
     width: 100%;
+    /* Three 420 px figure panels plus two 24 px gaps: in a wide window the figure
+       keeps the same width as a row of separate panels instead of stretching. */
+    max-width: 1308px;
+    margin-inline: auto;
     padding-bottom: 0.5rem;
 }
 

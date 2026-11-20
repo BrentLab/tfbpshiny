@@ -208,13 +208,13 @@ def rank_response_figure(
                 legendrank=n_behind,
                 line=dict(width=3, color=palette.get(label)),
                 marker=dict(size=RANK_MARKER_BASE + RANK_MARKER_STEP * n_behind),
-                hovertemplate=f"{label}<br>n=%{{x}}<br>%{{y:.1f}}%<extra></extra>",
+                hovertemplate=f"{label}<br>N=%{{x}}<br>%{{y:.1f}}%<extra></extra>",
             )
         )
     apply_figure_style(
         fig,
         title=title,
-        x_title="Number of top binding targets (n)",
+        x_title="Number of top binding targets (N)",
         y_title="% responsive",
         height=height,
     )

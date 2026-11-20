@@ -86,7 +86,7 @@ def register_fig10(
                     matplotlib_svg_html(
                         mpl_fig,
                         alt=f"Top-{top_n} target Venn, {ctype}, {tf}",
-                        filename=f"fig10_venn_{ctype}_{tf}_top{top_n}",
+                        filename=f"Fig2A_venn_{ctype}_{tf}_top{top_n}",
                     ),
                     style="flex: 1 1 0; min-width: 380px;",
                 )
@@ -100,7 +100,7 @@ def register_fig10(
             panels.append(
                 ui.div(
                     figure_html(
-                        fig, filename=f"fig10_shared_targets_{ctype}_top{top_n}"
+                        fig, filename=f"Fig2B_shared_targets_{ctype}_top{top_n}"
                     ),
                     style="flex: 1 1 0; min-width: 520px;",
                 )

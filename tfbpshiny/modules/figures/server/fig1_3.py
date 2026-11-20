@@ -32,6 +32,12 @@ from tfbpshiny.utils.inputs import read_input
 from tfbpshiny.utils.perf import perf
 
 
+#: Manuscript panel letter of each perturbation dataset (the same left-to-right order
+#: in Figures 1B-D and 1E-G); used to name the downloaded files.
+_PANEL_B_D = dict(zip(PR_ORDER, "BCD"))
+_PANEL_E_G = dict(zip(PR_ORDER, "EFG"))
+
+
 def register_fig1_3(
     input: Any, session: Any, ctx: FiguresContext, shared: Shared
 ) -> None:
@@ -80,7 +86,7 @@ def register_fig1_3(
                 )
                 panels.append(
                     ui.div(
-                        figure_html(fig, filename=f"fig1_rank_response_{p}_{tf}"),
+                        figure_html(fig, filename=f"Fig1{_PANEL_B_D[p]}_rank_response_{p}_{tf}"),
                         style=PANEL_WIDTH,
                     )
                 )
@@ -127,7 +133,7 @@ def register_fig1_3(
                 )
                 panels.append(
                     ui.div(
-                        figure_html(fig, filename=f"fig2_top{top_n}_responsive_{p}"),
+                        figure_html(fig, filename=f"Fig1{_PANEL_E_G[p]}_top{top_n}_responsive_{p}"),
                         style=PANEL_WIDTH,
                     )
                 )
@@ -169,7 +175,7 @@ def register_fig1_3(
                 colors=ctx.binding_colors,
             )
             return scroll_viewport(
-                figure_html(fig, filename="fig3_authors_bound"),
+                figure_html(fig, filename="FigS3_authors_bound"),
                 width_factor=len(frames) / FIG1_FACET_VISIBLE,
             )
 

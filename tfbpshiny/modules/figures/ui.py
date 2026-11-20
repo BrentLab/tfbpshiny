@@ -5,7 +5,7 @@ from __future__ import annotations
 from shiny import module, ui
 
 from tfbpshiny.components import sidebar_label, sidebar_text, workspace_heading
-from tfbpshiny.datasets import DEFAULT_TOP_N, PRESET_NAMES, TOP_N_CHOICES
+from tfbpshiny.datasets import FIGURES_DEFAULT_TOP_N, PRESET_NAMES, TOP_N_CHOICES
 from tfbpshiny.modules.figures.plots import (
     DTO_VENN_LAYOUT_COST_BASED,
     DTO_VENN_LAYOUT_DEFAULT,
@@ -38,11 +38,14 @@ assert set(_PRESET_HELP) == set(PRESET_NAMES)
 def _rank_response_intro() -> ui.TagList:
     """Heading and description of figure 1, which the all-TFs view replaces."""
     return ui.TagList(
-        workspace_heading("1. Rank vs. response"),
+        workspace_heading(
+            "Figure 1B-D: Fraction of most strongly bound promoters that respond to"
+            " perturbation of the selected TF."
+        ),
         sidebar_text(
             ui.p(
-                "Percent of top-n binding targets that are transcriptionally"
-                " responsive, as a function of n. One panel per perturbation"
+                "Percent of top-N binding targets that are transcriptionally"
+                " responsive, as a function of N. One panel per perturbation"
                 " dataset, one line per binding dataset. Lower ranks generally"
                 " correspond to lower response rates."
             ),
@@ -50,8 +53,8 @@ def _rank_response_intro() -> ui.TagList:
                 ui.tags.em(
                     "The x axis is the number of targets actually summarised,"
                     " not the nominal cutoff: a group of tied targets is in the"
-                    " top n only if its average rank is within n, so a group can"
-                    " carry the count past n or leave it short."
+                    " top N only if its average rank is within N, so a group can"
+                    " carry the count past N or leave it short."
                 )
             ),
             ui.p(
@@ -105,7 +108,7 @@ def figures_ui() -> ui.Tag:
                 "box_top_n",
                 label=None,
                 choices={str(n): str(n) for n in TOP_N_CHOICES},
-                selected=str(DEFAULT_TOP_N),
+                selected=str(FIGURES_DEFAULT_TOP_N),
                 inline=True,
             ),
             id="figures_sidebar",
@@ -128,7 +131,10 @@ def figures_ui() -> ui.Tag:
             ui.output_ui("figure_status"),
             *_rank_response_intro(),
             ui.output_ui("fig_rank_response"),
-            workspace_heading("2. Response rate among top binding targets"),
+            workspace_heading(
+                "Figure 1E-G: Distribution across TFs of the percentage of most"
+                " strongly bound promoters that respond to perturbation of the TF."
+            ),
             sidebar_text(
                 ui.p(
                     "Distribution across TFs of the percent responsive among the"
@@ -144,7 +150,10 @@ def figures_ui() -> ui.Tag:
                 ),
             ),
             ui.output_ui("fig_topn_boxes"),
-            workspace_heading("3. Authors' binding thresholds"),
+            workspace_heading(
+                "Supplemental Figure S3: Response rate and number of bound targets"
+                " when binding is defined by each dataset's authors' threshold."
+            ),
             sidebar_text(
                 ui.p(
                     "For each binding dataset, the response rate over every bound"
@@ -164,7 +173,10 @@ def figures_ui() -> ui.Tag:
                 ),
             ),
             ui.output_ui("fig_authors_bound"),
-            workspace_heading("4. Dual threshold optimization (DTO) significance"),
+            workspace_heading(
+                "Figure 1H-J: Percentage of TFs whose binding data show a significant"
+                " relationship with perturbation response (DTO empirical p <= 0.01)."
+            ),
             sidebar_text(
                 ui.p(
                     "Percent of TFs shared by a binding and perturbation dataset"
@@ -175,7 +187,10 @@ def figures_ui() -> ui.Tag:
                 ),
             ),
             ui.output_ui("fig_dto_bars"),
-            workspace_heading("5. Agreement on DTO significance"),
+            workspace_heading(
+                "Figure 1K-M: Overlap of the binding datasets in the TFs that are"
+                " DTO-significant."
+            ),
             sidebar_text(
                 ui.p(
                     "How many TFs are DTO-significant in one, two or all three"
@@ -205,7 +220,11 @@ def figures_ui() -> ui.Tag:
                 inline=True,
             ),
             ui.output_ui("fig_dto_venn"),
-            workspace_heading("6. Agreement between datasets is modest"),
+            workspace_heading(
+                "Figure 2C-F: Agreement among datasets of the same type: enrichment of"
+                " top-N overlap for the selected TF (C) and weighted across TFs"
+                " (D-F)."
+            ),
             sidebar_text(
                 ui.p(
                     "How much two datasets of the same type agree, measured as the"
@@ -307,7 +326,10 @@ def figures_ui() -> ui.Tag:
                 style="max-width: 420px; margin-top: 1.5rem; margin-bottom: 0.5rem;",
             ),
             ui.output_ui("fig_agreement_perturbation"),
-            workspace_heading("7. Promoter definitions, response rate"),
+            workspace_heading(
+                "Promoter definitions: distribution across TFs of the percentage of"
+                " top-N targets that respond."
+            ),
             sidebar_text(
                 ui.p(
                     "Distribution across TFs of the top-N percent responsive, one"
@@ -330,10 +352,12 @@ def figures_ui() -> ui.Tag:
                 ),
             ),
             ui.output_ui("fig_promoter_boxes"),
-            workspace_heading("8. Promoter definitions, DTO significance"),
+            workspace_heading(
+                "Promoter definitions: percentage of TFs that are DTO-significant."
+            ),
             sidebar_text(
                 ui.p(
-                    "Same grid as figure 7, but each bar is the percent of that"
+                    "Same grid as the response-rate figure above, but each bar is the percent of that"
                     " (binding, perturbation) pair's shared TFs whose bound and"
                     " responsive target sets overlap more than chance (DTO"
                     " empirical p < 0.01), one bar per promoter set. The label"
@@ -344,24 +368,27 @@ def figures_ui() -> ui.Tag:
                     ui.tags.em(
                         "DTO is not sample-filtered, top-N or responsiveness-preset"
                         " dependent -- it is a fixed, pre-computed empirical test,"
-                        " the same one figures 4 and 5 already use. Each bar's own"
+                        " the same one Figures 1H-M use. Each bar's own"
                         " TF population is whatever DTO actually tested for that"
                         " specific (binding, perturbation) pair, which can differ"
-                        " slightly from figure 7's."
+                        " slightly from the response-rate figure's."
                     )
                 ),
             ),
             ui.output_ui("fig_dto_significance_grid"),
-            workspace_heading("9. Peak calling vs. promoter enrichment"),
+            workspace_heading(
+                "Peak calling vs. promoter enrichment: response rate and DTO"
+                " significance."
+            ),
             sidebar_text(
                 ui.p(
-                    "The same two comparisons as figures 7 and 8, but instead of"
+                    "The same two comparisons as the two figures above, but instead of"
                     " varying the promoter set (with promoter enrichment"
                     " throughout), the 500bp promoter set is used throughout and"
                     " the two bars per cell are the binding method: promoter"
                     " enrichment vs. peak calling. Top grid: top-N percent"
                     " responsive. Bottom grid: percent of shared TFs that are"
-                    " DTO-significant, the same metric as figure 8."
+                    " DTO-significant, the same metric as the figure above."
                 ),
                 ui.p(
                     ui.tags.em(
@@ -372,15 +399,18 @@ def figures_ui() -> ui.Tag:
                 ),
             ),
             ui.output_ui("fig_method_boxes"),
-            workspace_heading("10. Targets shared between datasets"),
+            workspace_heading(
+                "Figure 2A-B: Top-N targets shared between datasets, for the selected"
+                " TF (A) and across all TFs (B)."
+            ),
             sidebar_text(
                 ui.p(
                     "The targets each dataset ranks in its top N (the Top N"
-                    " selector), for the featured TF as a Venn diagram on the left"
+                    " selector), for the selected TF as a Venn diagram on the left"
                     " and, on the right, the distribution across TFs of how many"
                     " targets each pair of datasets has in common. This is the raw"
-                    " overlap behind figure 6, which reports it as enrichment over"
-                    " chance, and each pair keeps its figure 6 colour."
+                    " overlap behind Figure 2C-F, which reports it as enrichment over"
+                    " chance, and each pair keeps its Figure 2C-F colour."
                 ),
                 ui.p(
                     ui.tags.em(

@@ -20,6 +20,11 @@ from tfbpshiny.utils.figure import figure_html, matplotlib_svg_html
 from tfbpshiny.utils.perf import perf
 
 
+#: Manuscript panel letter of each perturbation dataset in Figures 1K-M; used to name
+#: the downloaded files.
+_PANEL_K_M = dict(zip(PR_ORDER, "KLM"))
+
+
 def register_fig4_5(
     input: Any, session: Any, ctx: FiguresContext, shared: Shared
 ) -> None:
@@ -56,7 +61,7 @@ def register_fig4_5(
                 colors=ctx.binding_colors,
             )
             return ui.div(
-                figure_html(fig, filename="fig4_dto_significance"),
+                figure_html(fig, filename="Fig1H-J_dto_significance"),
                 ui.p(
                     {"class": "sidebar-text"},
                     ui.tags.em("ChIP-chip (Harbison) is not included in this figure."),
@@ -95,7 +100,7 @@ def register_fig4_5(
                         matplotlib_svg_html(
                             mpl_fig,
                             alt=f"DTO significance Venn, {p}",
-                            filename=f"fig5_dto_venn_{p}",
+                            filename=f"Fig1{_PANEL_K_M[p]}_dto_venn_{p}",
                         ),
                         style="min-width: 380px; flex: 1 1 380px;",
                     )

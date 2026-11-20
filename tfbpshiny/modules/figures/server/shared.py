@@ -17,7 +17,7 @@ import pandas as pd
 from shiny import reactive, render, ui
 
 from tfbpshiny.components import sidebar_text
-from tfbpshiny.datasets import DEFAULT_PRESET, DEFAULT_TOP_N
+from tfbpshiny.datasets import DEFAULT_PRESET, FIGURES_DEFAULT_TOP_N
 from tfbpshiny.modules.figures.plots import DTO_VENN_LAYOUT_DEFAULT
 from tfbpshiny.modules.figures.queries import (
     BINDING_ORDER,
@@ -131,7 +131,7 @@ def register_shared(input: Any, session: Any, ctx: FiguresContext) -> Shared:
         return read_input(input, "scoring", DEFAULT_PRESET, str)
 
     def _read_top_n() -> int:
-        return read_input(input, "box_top_n", DEFAULT_TOP_N, int)
+        return read_input(input, "box_top_n", FIGURES_DEFAULT_TOP_N, int)
 
     def _read_dto_venn_layout() -> str:
         return read_input(input, "dto_venn_layout", DTO_VENN_LAYOUT_DEFAULT, str)
@@ -183,7 +183,7 @@ def register_shared(input: Any, session: Any, ctx: FiguresContext) -> Shared:
             return ui.span()
         default = DEFAULT_FEATURED_TF if DEFAULT_FEATURED_TF in tfs else tfs[0]
         return ui.div(
-            ui.tags.label("Featured TF", class_="form-label mt-3 mb-1"),
+            ui.tags.label("Selected TF", class_="form-label mt-3 mb-1"),
             ui.input_select(
                 "featured_tf",
                 label=None,
@@ -207,7 +207,7 @@ def register_shared(input: Any, session: Any, ctx: FiguresContext) -> Shared:
         note = (
             ""
             if ctx.schema_current
-            else " DTO tables are absent from this database, so figures 4 and 5"
+            else " DTO tables are absent from this database, so Figures 1H-M"
             " cannot be drawn -- rebuild with `tfbpshiny materialize`."
         )
         return sidebar_text(
@@ -215,7 +215,7 @@ def register_shared(input: Any, session: Any, ctx: FiguresContext) -> Shared:
                 ui.strong("TFs per figure: "),
                 f"all four binding datasets intersected with each perturbation"
                 f" dataset -- {parts}."
-                f" Figure 1's featured TF is drawn from the "
+                f" The selected TF (Figures 1B-D and 2A) is drawn from the "
                 f"{len(_featured_tfs())} TFs present in all seven datasets.{note}",
             ),
         )

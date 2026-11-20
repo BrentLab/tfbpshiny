@@ -361,7 +361,7 @@ def register_fig7_9(
                 y_title=f"% responsive in top {shared.read_top_n()}",
                 y_range=FIG7_RESPONSE_Y,
             )
-            return ui.div(figure_html(fig, filename="fig7_promoter_boxes"))
+            return ui.div(figure_html(fig, filename="promoter_definitions_response_rate"))
 
     @render.ui
     def fig_dto_significance_grid() -> ui.Tag:
@@ -389,7 +389,7 @@ def register_fig7_9(
                 ctx.promoter_set_colors,
                 y_title="% of shared TFs (DTO p < 0.01)",
             )
-            return ui.div(figure_html(fig, filename="fig8_dto_bars"))
+            return ui.div(figure_html(fig, filename="promoter_definitions_dto"))
 
     @render.ui
     def fig_method_boxes() -> ui.Tag:
@@ -419,7 +419,7 @@ def register_fig7_9(
                     y_title=f"% responsive in top {shared.read_top_n()}",
                     y_range=FIG7_RESPONSE_Y,
                 )
-                blocks.append(figure_html(top_fig, filename="fig9_topn_boxes"))
+                blocks.append(figure_html(top_fig, filename="peak_vs_enrichment_response_rate"))
             else:
                 blocks.append(empty_state(ui.p("No data for these datasets.")))
 
@@ -439,7 +439,7 @@ def register_fig7_9(
                         ctx.method_colors,
                         y_title="% of shared TFs (DTO p < 0.01)",
                     )
-                    blocks.append(figure_html(bottom_fig, filename="fig9_dto_bars"))
+                    blocks.append(figure_html(bottom_fig, filename="peak_vs_enrichment_dto"))
                 else:
                     blocks.append(empty_state(ui.p("No DTO results.")))
             return ui.div(*blocks)

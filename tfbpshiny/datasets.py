@@ -163,7 +163,12 @@ TOP_N_CHOICES: tuple[int, ...] = (10, 25, 50, 75, 100)
 #: Cutoff pre-selected in the UI. Must be a member of :data:`TOP_N_CHOICES`.
 DEFAULT_TOP_N = 25
 
+#: Cutoff the Figures tab pre-selects (its figures lead with the 10 most strongly bound
+#: targets). The other pages keep :data:`DEFAULT_TOP_N`.
+FIGURES_DEFAULT_TOP_N = 10
+
 assert DEFAULT_TOP_N in TOP_N_CHOICES
+assert FIGURES_DEFAULT_TOP_N in TOP_N_CHOICES
 
 #: Names of the responsiveness presets, in the order the UI lists them. The threshold
 #: tables themselves are ``utils.vdb_init.DEFAULT_RESPONSIVENESS_PRESETS``; the build
@@ -267,6 +272,7 @@ __all__ = [
     "TOP_N_ALL",
     "TOP_N_CHOICES",
     "DEFAULT_TOP_N",
+    "FIGURES_DEFAULT_TOP_N",
     "PRESET_NAMES",
     "DEFAULT_PRESET",
     "GENE_UNIVERSE",

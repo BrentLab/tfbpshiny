@@ -29,6 +29,12 @@ from tfbpshiny.utils.inputs import read_input
 from tfbpshiny.utils.perf import perf
 
 
+#: Manuscript panel letters of Figure 2C-F, by comparison type, used to name the
+#: downloaded files. Panels D and E are the binding box plot at half-life 10 and 50.
+_PANEL_CURVE = {"binding": "C", "perturbation": "F"}
+_PANEL_WEIGHTED = {"binding": "D-E", "perturbation": "F"}
+
+
 def register_fig6(
     input: Any, session: Any, ctx: FiguresContext, shared: Shared
 ) -> None:
@@ -201,7 +207,7 @@ def register_fig6(
                             title=(f"{heading} — {ctx.reg_labels.get(tf, tf)}"),
                             half_life=half_life,
                         ),
-                        filename=f"fig6_agreement_curve_{ctype}_{tf}",
+                        filename=f"Fig2{_PANEL_CURVE[ctype]}_agreement_curve_{ctype}_{tf}",
                     ),
                     style="flex: 1 1 0; min-width: 520px;",
                 )
@@ -216,7 +222,7 @@ def register_fig6(
                             title=f"{heading} — all TFs",
                             half_life=half_life,
                         ),
-                        filename=f"fig6_agreement_weighted_{ctype}_hl{half_life}",
+                        filename=f"Fig2{_PANEL_WEIGHTED[ctype]}_agreement_weighted_{ctype}_hl{half_life}",
                     ),
                     style="flex: 1 1 0; min-width: 520px;",
                 )

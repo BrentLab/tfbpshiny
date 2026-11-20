@@ -83,7 +83,7 @@ Registry and helpers:
 | `dataset_labels(conn)` | Executes | `db_name` → `base_label` for every registry row (variants share their primary's label). |
 | `resolve_promoter_variant(conn, primary, promoter_set_id, method_id)` | Executes | The `db_name` of one (assay, promoter set, method) cell, or `None`. |
 | `regulator_intersection(conn, db_names)` | Executes | Regulators present in every listed dataset, from `sample_regulator`. The TF population every figure is drawn over. |
-| `sort_regulators_by_symbol(tags, symbols)` | pure | Alphabetical order by gene symbol for the Featured TF selector. |
+| `sort_regulators_by_symbol(tags, symbols)` | pure | Alphabetical order by gene symbol for the Selected TF selector. |
 | `scoring_clause(pr_db, preset_name, alias)` | Builder | `AND effect_threshold = ? AND pvalue_threshold = ?` pinning one responsiveness definition; every `topn_results` read must include it. |
 | `agreement_dataset_choices(conn, comparison_type)` | Executes | Selectable datasets for figure 6, labelled and ordered. |
 
