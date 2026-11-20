@@ -20,6 +20,10 @@ from shiny import ui
 #: Base font size. Deliberately large -- these figures are meant to be readable when
 #: dropped into a slide or a manuscript, not just on a wide monitor.
 FONT_SIZE = 16
+#: Every figure's text is Arial in true black. Exported SVGs must keep it as live
+#: ``<text>`` (editable in Illustrator/Inkscape), not outlined paths.
+FONT_FAMILY = "Arial"
+TEXT_COLOR = "#000000"
 AXIS_TITLE_SIZE = 18
 TITLE_SIZE = 20
 
@@ -74,9 +78,12 @@ def apply_figure_style(
     # since a more specific font dict (e.g. an axis's own `tickfont`) does not
     # reliably pick up an unset color from a less specific one.
     fig.update_layout(
-        font=dict(size=FONT_SIZE, color="black"),
+        font=dict(size=FONT_SIZE, color=TEXT_COLOR, family=FONT_FAMILY),
         title=(
-            dict(text=title, font=dict(size=TITLE_SIZE, color="black"))
+            dict(
+                text=title,
+                font=dict(size=TITLE_SIZE, color=TEXT_COLOR, family=FONT_FAMILY),
+            )
             if title is not None
             else None
         ),
@@ -102,6 +109,50 @@ def apply_figure_style(
         fig.update_xaxes(title_text=x_title)
     if y_title is not None:
         fig.update_yaxes(title_text=y_title)
+    return fig
+
+
+def force_text_style(fig: go.Figure) -> go.Figure:
+    """
+    Force every piece of figure text to Arial in true black, in place.
+
+    Catches text that bypasses :func:`apply_figure_style`: annotations and subplot
+    titles added afterwards, legend titles, colorbars, and in-trace text labels.
+    Sizes are left alone.
+
+    :param fig: Figure to restyle.
+    :returns: The same figure, for chaining.
+
+    """
+    font = dict(family=FONT_FAMILY, color=TEXT_COLOR)
+    # Only restyle what already exists. Reading a compound property and calling
+    # ``update`` on it *creates* it, and an empty ``marker.colorbar`` or
+    # ``layout.coloraxis`` makes plotly.js draw a spurious colour scale on traces that
+    # have no colour mapping at all (it appeared beside every Figure 1 panel).
+    fig.update_layout(font=font)
+    layout = fig.layout.to_plotly_json()
+    if "legend" in layout:
+        fig.update_layout(legend=dict(font=font))
+        if "title" in layout["legend"]:
+            fig.update_layout(legend=dict(title=dict(font=font)))
+    if layout.get("title", {}).get("text"):
+        fig.update_layout(title=dict(font=font))
+    fig.update_annotations(font=font)
+    fig.update_xaxes(title_font=font, tickfont=font)
+    fig.update_yaxes(title_font=font, tickfont=font)
+    for trace in fig.data:
+        spec = trace.to_plotly_json()
+        if any(k in spec for k in ("textfont", "text", "texttemplate")):
+            trace.textfont.update(**font)
+        if "legendgrouptitle" in spec:
+            trace.legendgrouptitle.font.update(**font)
+        if "colorbar" in spec.get("marker", {}):
+            trace.marker.colorbar.update(tickfont=font, title=dict(font=font))
+        if "colorbar" in spec:
+            trace.colorbar.update(tickfont=font, title=dict(font=font))
+    for name in [k for k in layout if k.startswith("coloraxis")]:
+        if "colorbar" in layout[name]:
+            fig.layout[name].colorbar.update(tickfont=font, title=dict(font=font))
     return fig
 
 
@@ -137,7 +188,7 @@ def inside_legend(
         bgcolor="rgba(255,255,255,0.82)",
         bordercolor="#bbb",
         borderwidth=1,
-        font=dict(size=FONT_SIZE - 2, color="black"),
+        font=dict(size=FONT_SIZE - 2, color=TEXT_COLOR, family=FONT_FAMILY),
     )
 
 
@@ -170,6 +221,7 @@ def figure_html(fig: go.Figure, *, filename: str | None = None) -> ui.HTML:
         # without this they render once at a default width and never reflow.
         "responsive": True,
     }
+    force_text_style(fig)
     return ui.HTML(to_html(fig, include_plotlyjs=False, full_html=False, config=config))
 
 
@@ -196,7 +248,15 @@ def matplotlib_svg_html(
 
     """
     buf = io.BytesIO()
-    mpl_figure.savefig(buf, format="svg", bbox_inches="tight")
+    # svg.fonttype "none" keeps text as <text> elements (editable) instead of glyph
+    # paths. Force Arial + black on every text artist first.
+    import matplotlib as mpl
+
+    for text in mpl_figure.findobj(mpl.text.Text):
+        text.set_fontfamily(FONT_FAMILY)
+        text.set_color(TEXT_COLOR)
+    with mpl.rc_context({"svg.fonttype": "none"}):
+        mpl_figure.savefig(buf, format="svg", bbox_inches="tight")
     buf.seek(0)
     encoded = base64.b64encode(buf.read()).decode("ascii")
     # Close explicitly: these figures are created per render.
@@ -225,6 +285,9 @@ def matplotlib_svg_html(
 
 
 __all__ = [
+    "FONT_FAMILY",
+    "TEXT_COLOR",
+    "force_text_style",
     "AXIS_TITLE_SIZE",
     "FONT_SIZE",
     "PAIR_COLORS",
