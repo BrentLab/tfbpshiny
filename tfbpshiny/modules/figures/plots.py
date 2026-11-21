@@ -424,6 +424,10 @@ def dto_significance_bars(
 
 
 #: Options for :func:`dto_venn_figure`'s ``layout`` parameter.
+#: Circle colours of the DTO-significance Venn diagrams (Figures 1K-M), in
+#: ``DTO_BINDING_ORDER``: red, green, blue, the matplotlib_venn defaults the manuscript
+#: figures use (``dto_venn_figure`` draws them at alpha 0.4).
+DTO_VENN_COLORS: tuple[str, str, str] = ("#FF0000", "#008000", "#0000FF")
 DTO_VENN_LAYOUT_DEFAULT = "default"
 DTO_VENN_LAYOUT_COST_BASED = "cost_based"
 
@@ -436,6 +440,7 @@ def dto_venn_figure(
     title: str = "",
     layout: str = DTO_VENN_LAYOUT_DEFAULT,
     colors: dict[str, str] | None = None,
+    labels_around: bool = False,
 ) -> tuple[Any, bool]:
     """
     Three-set Venn of regulators (or targets), as a matplotlib figure.
@@ -457,6 +462,9 @@ def dto_venn_figure(
         cost of the areas being an approximation rather than an exact match).
     :param colors: Display label -> colour (``dataset_colors``); a label without
         one is drawn grey.
+    :param labels_around: Name each circle beside it (as in the manuscript's Figures
+        1K-M) instead of in a colour key below the diagram. Beside-circle labels can
+        run into each other when two circles are close or one is small.
     :returns: ``(figure, proportional)``: the ``matplotlib.figure.Figure``, and whether
         the circle areas are proportional to the set sizes (``False`` when the
         default layout had to fall back to equal circles).
@@ -475,6 +483,10 @@ def dto_venn_figure(
     # Same dataset colours as every other figure; overlaps blend automatically.
     palette = colors or {}
     set_colors = tuple(palette.get(n, "#888888") for n in names)
+    # Beside-circle labels name the method only; the panel title carries the year of the
+    # perturbation dataset, which differs between panels. Colours stay keyed on `names`.
+    short = method_labels(list(names)) if labels_around else {}
+    shown_names = tuple(short.get(n, n) for n in names)
 
     if layout == DTO_VENN_LAYOUT_COST_BASED:
         # An approximate optimizer, not an exact geometric solve, per matplotlib_venn's
@@ -483,7 +495,7 @@ def dto_venn_figure(
         # layout needs one below.
         v = venn3(
             ordered,
-            set_labels=names,
+            set_labels=shown_names,
             set_colors=set_colors,
             ax=ax,
             layout_algorithm=cost_based.LayoutAlgorithm(),
@@ -498,7 +510,7 @@ def dto_venn_figure(
         proportional = True
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
-            v = venn3(ordered, set_labels=names, set_colors=set_colors, ax=ax)
+            v = venn3(ordered, set_labels=shown_names, set_colors=set_colors, ax=ax)
             if any("circle" in str(w.message).lower() for w in caught):
                 proportional = False
 
@@ -508,7 +520,7 @@ def dto_venn_figure(
             # 1.1 and errors out, so drive the layout algorithm directly.
             v = venn3(
                 ordered,
-                set_labels=names,
+                set_labels=shown_names,
                 set_colors=set_colors,
                 ax=ax,
                 layout_algorithm=DefaultLayoutAlgorithm(
@@ -518,26 +530,33 @@ def dto_venn_figure(
 
     for text in ax.texts:
         text.set_fontsize(13)
-    # Circle labels sit beside their circles, so they run into each other whenever two
-    # circles are close or one is small. A legend below the diagram never overlaps.
-    if v is not None:
-        for label in v.set_labels or []:
-            if label is not None:
-                label.set_visible(False)
-    from matplotlib.patches import Patch
+    text_size = 13.0 * 1.25 if labels_around else 13.0
+    if labels_around:
+        # One size for everything: circle names, region counts and the title.
+        for text in ax.texts:
+            text.set_fontsize(text_size)
+    else:
+        # Circle labels sit beside their circles, so they run into each other whenever
+        # two circles are close or one is small. A legend below the diagram never
+        # overlaps.
+        if v is not None:
+            for label in v.set_labels or []:
+                if label is not None:
+                    label.set_visible(False)
+        from matplotlib.patches import Patch
 
-    ax.legend(
-        handles=[
-            Patch(facecolor=c, edgecolor="none", alpha=0.6, label=n)
-            for n, c in zip(names, set_colors)
-        ],
-        loc="upper center",
-        bbox_to_anchor=(0.5, 0.0),
-        ncol=1,
-        frameon=False,
-        fontsize=13,
-    )
-    ax.set_title(title, fontsize=16)
+        ax.legend(
+            handles=[
+                Patch(facecolor=c, edgecolor="none", alpha=0.6, label=n)
+                for n, c in zip(names, set_colors)
+            ],
+            loc="upper center",
+            bbox_to_anchor=(0.5, 0.0),
+            ncol=1,
+            frameon=False,
+            fontsize=13,
+        )
+    ax.set_title(title, fontsize=text_size if labels_around else 16)
     return fig, proportional
 
 
@@ -550,6 +569,7 @@ __all__ = [
     "binding_perturbation_bar_grid",
     "binding_perturbation_box_grid",
     "dto_significance_bars",
+    "DTO_VENN_COLORS",
     "dto_venn_figure",
     "percent_responsive_boxes",
     "shared_targets_box_figure",

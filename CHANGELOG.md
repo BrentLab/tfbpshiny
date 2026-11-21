@@ -24,6 +24,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - The Figures tab's Top N selector now starts at 10 (`FIGURES_DEFAULT_TOP_N`); the
   other pages keep 25. Text and axis labels that name the cutoff write it as a capital
   N ("top-N", "(N)", hover "N=").
+- Figures 1K-M (the DTO-significance Venns) are drawn in red, green and blue again,
+  as in the manuscript, instead of the per-dataset colours, with each circle's name
+  beside it (method only, no year; the panel titles keep the year) instead of a colour
+  key below; Figure 2A keeps its colours and key.
 - The Figures tab's TF selector is labelled "Selected TF" (it was "Featured TF"), and the
   titles and descriptions that name it say "selected TF".
 - **Rebuild required for figure 10.** ChIP-exo and ChEC-seq use peak calling

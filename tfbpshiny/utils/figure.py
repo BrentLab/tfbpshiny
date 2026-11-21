@@ -268,7 +268,9 @@ def matplotlib_svg_html(
         pass
 
     src = f"data:image/svg+xml;base64,{encoded}"
-    img = ui.tags.img(src=src, alt=alt, style="max-width: 100%; height: auto;")
+    img = ui.tags.img(
+        src=src, alt=alt, style="max-width: 100%; height: auto; margin-bottom: 0.5rem;"
+    )
     if filename is None:
         return ui.div(img)
     return ui.div(
@@ -278,9 +280,14 @@ def matplotlib_svg_html(
             href=src,
             download=f"{filename}.svg",
             class_="btn btn-sm btn-outline-secondary",
-            style="margin-top: 0.5rem;",
+            # `margin-top: auto` pins the link to the bottom of a stretched container, so
+            # a row of figures of different heights shares one button baseline.
+            style="margin-top: auto;",
         ),
-        style="display: flex; flex-direction: column; align-items: center;",
+        style=(
+            "display: flex; flex-direction: column; align-items: center;"
+            " flex: 1 1 auto;"
+        ),
     )
 
 

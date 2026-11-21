@@ -7,7 +7,11 @@ from typing import Any
 from shiny import render, ui
 
 from tfbpshiny.components import empty_state, scroll_row
-from tfbpshiny.modules.figures.plots import dto_significance_bars, dto_venn_figure
+from tfbpshiny.modules.figures.plots import (
+    DTO_VENN_COLORS,
+    dto_significance_bars,
+    dto_venn_figure,
+)
 from tfbpshiny.modules.figures.queries import (
     DTO_BINDING_ORDER,
     PR_ORDER,
@@ -93,7 +97,11 @@ def register_fig4_5(
                     list(DTO_BINDING_ORDER),
                     title=ctx.labels.get(p, p),
                     layout=layout,
-                    colors=ctx.binding_colors,
+                    labels_around=True,
+                    colors={
+                        ctx.labels.get(b, b): c
+                        for b, c in zip(DTO_BINDING_ORDER, DTO_VENN_COLORS)
+                    },
                 )
                 panels.append(
                     ui.div(
@@ -102,7 +110,12 @@ def register_fig4_5(
                             alt=f"DTO significance Venn, {p}",
                             filename=f"Fig1{_PANEL_K_M[p]}_dto_venn_{p}",
                         ),
-                        style="min-width: 380px; flex: 1 1 380px;",
+                        # Stretch to the tallest panel so every download button sits on
+                        # one line, whatever the height of its diagram.
+                        style=(
+                            "min-width: 380px; flex: 1 1 380px; align-self: stretch;"
+                            " display: flex; flex-direction: column;"
+                        ),
                     )
                 )
             if not panels:
