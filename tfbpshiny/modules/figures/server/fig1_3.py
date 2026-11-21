@@ -81,7 +81,7 @@ def register_fig1_3(
                     sub,
                     ctx.labels,
                     list(BINDING_ORDER),
-                    title=f"{ctx.labels.get(p, p)} — {ctx.reg_labels.get(tf, tf)}",
+                    title=f"{ctx.labels.get(p, p)}: {ctx.reg_labels.get(tf, tf)}",
                     colors=ctx.binding_colors,
                 )
                 panels.append(

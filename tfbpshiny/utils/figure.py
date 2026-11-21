@@ -83,6 +83,10 @@ def apply_figure_style(
             dict(
                 text=title,
                 font=dict(size=TITLE_SIZE, color=TEXT_COLOR, family=FONT_FAMILY),
+                # Centred over the plotting area, not flush left.
+                x=0.5,
+                xref="paper",
+                xanchor="center",
             )
             if title is not None
             else None

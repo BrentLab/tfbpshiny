@@ -100,7 +100,7 @@ def register_fig10(
                 sets,
                 ctx.labels,
                 datasets,
-                title=f"{heading} — {ctx.reg_labels.get(tf, tf)}, top {top_n}",
+                title=f"{heading}: {ctx.reg_labels.get(tf, tf)}, top {top_n}",
                 colors=palette,
                 labels_around=True,
             )

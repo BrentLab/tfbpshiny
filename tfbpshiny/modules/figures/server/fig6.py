@@ -205,7 +205,7 @@ def register_fig6(
                     figure_html(
                         agreement_curve_figure(
                             curve_src,
-                            title=(f"{heading} — {ctx.reg_labels.get(tf, tf)}"),
+                            title=f"{heading}: {ctx.reg_labels.get(tf, tf)}",
                             half_life=half_life,
                         ),
                         filename=f"{_PANEL_CURVE[ctype]}_agreement_curve_{ctype}_{tf}",
