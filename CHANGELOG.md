@@ -32,6 +32,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   text size throughout.
 - Plotly panel titles are centred over the plot instead of flush left, and per-TF panel titles use a
   colon ("2014 TFKO: GZF3 (YJL110C)") instead of a long dash; all-TFs titles keep the dash.
+- Panel type sizes: titles 20, axis labels 18, tick labels 16. The DTO-bar subplot titles and the
+  Venn titles (1K-M, 2A) are 20 (they were 16 and 16.25), the Venn names and counts are 16, and
+  Supplemental Figure S3's subplot titles are 20.
 - The Figures tab's TF selector is labelled "Selected TF" (it was "Featured TF"), and the
   titles and descriptions that name it say "selected TF".
 - **Rebuild required for figure 10.** ChIP-exo and ChEC-seq use peak calling

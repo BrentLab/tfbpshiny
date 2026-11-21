@@ -20,6 +20,7 @@ from plotly.subplots import make_subplots
 from tfbpshiny.utils.figure import (
     AXIS_TITLE_SIZE,
     PAIR_COLORS,
+    TITLE_SIZE,
     apply_figure_style,
     inside_legend,
 )
@@ -426,7 +427,8 @@ def dto_significance_bars(
     # yshift nudges the subplot titles up in pixels, independent of the paper-coordinate
     # position make_subplots already gave them -- without it the title sits right on top
     # of the tallest bar's "outside" text label, which itself sits just above the bar.
-    fig.update_annotations(font_size=AXIS_TITLE_SIZE - 2, font_color="black", yshift=10)
+    # Subplot titles are titles: same size as every other panel title (20).
+    fig.update_annotations(font_size=TITLE_SIZE, font_color="black", yshift=10)
     fig.update_layout(
         width=panel_width * len(pr_order), margin=dict(l=80, r=40, t=90, b=130)
     )
@@ -576,9 +578,9 @@ def dto_venn_figure(
 
     for text in ax.texts:
         text.set_fontsize(13)
-    text_size = 13.0 * 1.25 if labels_around else 13.0
+    text_size = 16.0 if labels_around else 13.0  # 16 = the tick-label size elsewhere
     if labels_around:
-        # One size for everything: circle names, region counts and the title.
+        # Circle names and region counts share one size (the title is set below).
         for text in ax.texts:
             text.set_fontsize(text_size)
         _separate_labels(fig, ax, [t for t in (v.set_labels if v else []) if t is not None])
@@ -603,7 +605,7 @@ def dto_venn_figure(
             frameon=False,
             fontsize=13,
         )
-    ax.set_title(title, fontsize=text_size if labels_around else 16)
+    ax.set_title(title, fontsize=TITLE_SIZE if labels_around else 16)
     return fig, proportional
 
 
@@ -735,7 +737,7 @@ def authors_bound_grid(
     fig.update_yaxes(title_text="% responsive", row=1, col=1)
     fig.update_yaxes(title_text="bound targets", row=2, col=1)
     fig.update_xaxes(tickangle=-25, automargin=True)
-    fig.update_annotations(font_size=AXIS_TITLE_SIZE - 2, font_color="black")
+    fig.update_annotations(font_size=TITLE_SIZE, font_color="black")
     fig.update_layout(
         legend=dict(orientation="h", yanchor="bottom", y=1.08, x=0),
         margin=dict(l=80, r=40, t=110, b=110),
