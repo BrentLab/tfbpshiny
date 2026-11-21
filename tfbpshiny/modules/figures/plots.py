@@ -40,10 +40,10 @@ logger = logging.getLogger("shiny")
 #: radius of the largest marker (see ``RANK_MARKER_BASE``) so a point at 0% or 100% is
 #: drawn whole rather than clipped by the axis edge.
 #: Panel heights (px) of Figures 1B-D and 1E-G -- about 10% shorter than the 480 and 460
-#: they had, so the assembled figure fits a journal page -- and the margin above their
+#: they had (now 400 square once exported 400 wide), so the assembled figure fits a journal page -- and the margin above their
 #: plotting area, tightened so the title sits closer to the plot.
-FIG1_PANEL_HEIGHT_B_D = 432
-FIG1_PANEL_HEIGHT_E_G = 414
+FIG1_PANEL_HEIGHT_B_D = 400
+FIG1_PANEL_HEIGHT_E_G = 400
 FIG1_TOP_MARGIN = 45
 
 FIG1_RANK_RESPONSE_Y: tuple[float, float] = (-4.0, 104.0)
