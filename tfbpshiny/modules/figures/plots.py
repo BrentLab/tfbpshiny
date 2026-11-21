@@ -46,6 +46,9 @@ logger = logging.getLogger("shiny")
 FIG1_PANEL_HEIGHT_B_D = 400
 FIG1_PANEL_HEIGHT_E_G = 400
 FIG1_TOP_MARGIN = 45
+FIG1_BOTTOM_MARGIN = 60
+#: Category labels slope from top left to bottom right (Figures 1E-G and 1H-J).
+FIG1_TICK_ANGLE = 30
 
 FIG1_RANK_RESPONSE_Y: tuple[float, float] = (-4.0, 104.0)
 
@@ -172,6 +175,7 @@ def rank_response_figure(
     title: str | None = None,
     height: int = FIG1_PANEL_HEIGHT_B_D,
     colors: dict[str, str] | None = None,
+    show_legend: bool = True,
 ) -> go.Figure:
     """
     Response rate against binding rank for a single regulator.
@@ -189,6 +193,8 @@ def rank_response_figure(
         at the top of the legend.
     :param title: Optional figure title.
     :param height: Pixel height.
+    :param show_legend: Draw the legend. Figure 1 shows it on the first panel only, since
+        every panel has the same four lines.
     :param colors: Display label -> series colour (``dataset_colors``); a label
         without one falls back to plotly's default.
     :returns: The figure.
@@ -242,8 +248,12 @@ def rank_response_figure(
     fig.update_yaxes(range=list(FIG1_RANK_RESPONSE_Y))
     fig.update_xaxes(range=list(FIG1_RANK_X))
     # Curves fall from left to right, so the top-right corner is free.
+    legend = inside_legend()
+    legend["font"]["size"] = 16  # same size as the tick labels
     fig.update_layout(
-        legend=inside_legend(), margin=dict(l=70, r=30, t=FIG1_TOP_MARGIN, b=60)
+        legend=legend,
+        showlegend=show_legend,
+        margin=dict(l=70, r=30, t=FIG1_TOP_MARGIN, b=FIG1_BOTTOM_MARGIN),
     )
     return fig
 
@@ -334,6 +344,7 @@ def percent_responsive_boxes(
         fig, title=title, y_title=y_title, height=height, showlegend=False
     )
     fig.update_layout(margin=dict(l=70, r=30, t=FIG1_TOP_MARGIN, b=60))
+    fig.update_xaxes(tickangle=FIG1_TICK_ANGLE)
     _warn_if_clipped(
         df.get("percent_responsive"),
         FIG2_TOPN_BOX_Y,
@@ -380,7 +391,7 @@ def dto_significance_bars(
     fig = make_subplots(
         rows=1,
         cols=len(pr_order),
-        subplot_titles=[f"% of shared TFs — {labels.get(p, p)}" for p in pr_order],
+        subplot_titles=[labels.get(p, p) for p in pr_order],
         shared_yaxes=True,
         horizontal_spacing=0.05,
     )
@@ -391,9 +402,10 @@ def dto_significance_bars(
         sub = sub.set_index("binding_db").reindex(binding_order).dropna(how="all")
         names = [labels.get(b, b) for b in sub.index]
         colours = [palette.get(n, "#888888") for n in names]
+        shown = method_labels(names)  # method only, no year (as in Figures 1E-G)
         fig.add_trace(
             go.Bar(
-                x=names,
+                x=[shown[n] for n in names],
                 y=sub["fraction_significant"] * 100,
                 marker=dict(color=colours),
                 showlegend=False,
@@ -423,7 +435,7 @@ def dto_significance_bars(
     )
     fig.update_yaxes(range=list(FIG4B_FRACTION_Y))
     fig.update_yaxes(title_text="% of shared TFs", col=1)
-    fig.update_xaxes(tickangle=-30, automargin=True)
+    fig.update_xaxes(tickangle=FIG1_TICK_ANGLE, automargin=True)
     # yshift nudges the subplot titles up in pixels, independent of the paper-coordinate
     # position make_subplots already gave them -- without it the title sits right on top
     # of the tallest bar's "outside" text label, which itself sits just above the bar.
@@ -670,8 +682,8 @@ def authors_bound_grid(
         rows=2,
         cols=len(cols),
         subplot_titles=(
-            [f"A. % responsive — {labels.get(p, p)}" for p in cols]
-            + [f"B. Bound targets — {labels.get(p, p)}" for p in cols]
+            [f"A. % responsive: {labels.get(p, p)}" for p in cols]
+            + [f"B. Bound targets: {labels.get(p, p)}" for p in cols]
         ),
         # Every panel keeps its own y ticks so it reads on its own when the figure is
         # scrolled sideways.

@@ -120,7 +120,7 @@ def register_fig10(
         if not df.empty:
             n_tfs = df["regulator_locus_tag"].nunique()
             fig = shared_targets_box_figure(
-                df, top_n=top_n, title=f"{heading} — all TFs (n={n_tfs})"
+                df, top_n=top_n, title=f"{heading}: all TFs (n={n_tfs})"
             )
             panels.append(
                 ui.div(

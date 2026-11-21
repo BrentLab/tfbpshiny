@@ -220,7 +220,7 @@ def register_fig6(
                     figure_html(
                         agreement_box_figure(
                             weighted,
-                            title=f"{heading} — all TFs",
+                            title=f"{heading}: all TFs",
                             half_life=half_life,
                         ),
                         filename=(

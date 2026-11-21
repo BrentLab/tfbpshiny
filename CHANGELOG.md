@@ -35,6 +35,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Panel type sizes: titles 20, axis labels 18, tick labels 16. The DTO-bar subplot titles and the
   Venn titles (1K-M, 2A) are 20 (they were 16 and 16.25), the Venn names and counts are 16, and
   Supplemental Figure S3's subplot titles are 20.
+- Figure 1: B-D titles name the TF by symbol only (no locus tag) and only the first panel draws the legend
+  (size 16); H-J subplot titles are the dataset name, their category labels drop the year and slope like
+  E-G's (30 degrees); the remaining " — " in panel titles (all-TFs boxes, S3) became a colon.
 - The Figures tab's TF selector is labelled "Selected TF" (it was "Featured TF"), and the
   titles and descriptions that name it say "selected TF".
 - **Rebuild required for figure 10.** ChIP-exo and ChEC-seq use peak calling

@@ -81,8 +81,9 @@ def register_fig1_3(
                     sub,
                     ctx.labels,
                     list(BINDING_ORDER),
-                    title=f"{ctx.labels.get(p, p)}: {ctx.reg_labels.get(tf, tf)}",
+                    title=f"{ctx.labels.get(p, p)}: {ctx.reg_symbols.get(tf, tf)}",
                     colors=ctx.binding_colors,
+                    show_legend=not panels,  # one legend, on the first panel
                 )
                 panels.append(
                     ui.div(
