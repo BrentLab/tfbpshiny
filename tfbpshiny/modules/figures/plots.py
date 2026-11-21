@@ -39,6 +39,13 @@ logger = logging.getLogger("shiny")
 #: Figure 1, rank vs. response. A percentage, padded on both sides by more than the
 #: radius of the largest marker (see ``RANK_MARKER_BASE``) so a point at 0% or 100% is
 #: drawn whole rather than clipped by the axis edge.
+#: Panel heights (px) of Figures 1B-D and 1E-G -- about 10% shorter than the 480 and 460
+#: they had, so the assembled figure fits a journal page -- and the margin above their
+#: plotting area, tightened so the title sits closer to the plot.
+FIG1_PANEL_HEIGHT_B_D = 432
+FIG1_PANEL_HEIGHT_E_G = 414
+FIG1_TOP_MARGIN = 45
+
 FIG1_RANK_RESPONSE_Y: tuple[float, float] = (-4.0, 104.0)
 
 #: Figure 1's x axis, the number of top binding targets. Fixed so every regulator's
@@ -162,7 +169,7 @@ def rank_response_figure(
     binding_order: list[str],
     *,
     title: str | None = None,
-    height: int = 480,
+    height: int = FIG1_PANEL_HEIGHT_B_D,
     colors: dict[str, str] | None = None,
 ) -> go.Figure:
     """
@@ -234,7 +241,9 @@ def rank_response_figure(
     fig.update_yaxes(range=list(FIG1_RANK_RESPONSE_Y))
     fig.update_xaxes(range=list(FIG1_RANK_X))
     # Curves fall from left to right, so the top-right corner is free.
-    fig.update_layout(legend=inside_legend(), margin=dict(l=70, r=30, t=60, b=60))
+    fig.update_layout(
+        legend=inside_legend(), margin=dict(l=70, r=30, t=FIG1_TOP_MARGIN, b=60)
+    )
     return fig
 
 
@@ -282,7 +291,7 @@ def percent_responsive_boxes(
     *,
     title: str | None = None,
     y_title: str = "% responsive in top 25",
-    height: int = 460,
+    height: int = FIG1_PANEL_HEIGHT_E_G,
     colors: dict[str, str] | None = None,
 ) -> go.Figure:
     """
@@ -323,6 +332,7 @@ def percent_responsive_boxes(
     apply_figure_style(
         fig, title=title, y_title=y_title, height=height, showlegend=False
     )
+    fig.update_layout(margin=dict(l=70, r=30, t=FIG1_TOP_MARGIN, b=60))
     _warn_if_clipped(
         df.get("percent_responsive"),
         FIG2_TOPN_BOX_Y,
