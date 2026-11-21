@@ -7,7 +7,11 @@ from typing import Any
 from shiny import render, ui
 
 from tfbpshiny.components import empty_state
-from tfbpshiny.modules.figures.plots import dto_venn_figure, shared_targets_box_figure
+from tfbpshiny.modules.figures.plots import (
+    DTO_VENN_COLORS,
+    dto_venn_figure,
+    shared_targets_box_figure,
+)
 from tfbpshiny.modules.figures.queries import fetch_shared_targets, fetch_target_sets
 from tfbpshiny.modules.figures.server.context import (
     AGREEMENT_HEADINGS,
@@ -21,6 +25,21 @@ from tfbpshiny.utils.figure import (
 )
 from tfbpshiny.utils.inputs import read_input
 from tfbpshiny.utils.perf import perf
+
+
+#: File-name prefix of each comparison type's Venn: Figure 2A is the binding one; the
+#: perturbation Venn is not in the manuscript.
+_VENN_PREFIX = {"binding": "Fig2A", "perturbation": "Fig2"}
+
+
+def _boxes_prefix(ctype: str, top_n: int) -> str:
+    """
+    File-name prefix of the shared-targets box plot: Figure 2B for binding datasets,
+    and for perturbation datasets 2F (top 10) or 2G (top 50).
+    """
+    if ctype == "binding":
+        return "Fig2B"
+    return {10: "Fig2F", 50: "Fig2G"}.get(top_n, "Fig2F-G")
 
 
 def register_fig10(
@@ -70,7 +89,10 @@ def register_fig10(
         top_n = shared.read_top_n()
         filters = ctx.dataset_filters()
         tf = read_input(input, "featured_tf", "", str)
-        palette = ctx.binding_colors if ctype == "binding" else ctx.perturbation_colors
+        # Same Venn style as Figures 1K-M: red, green, blue circles in dataset order.
+        palette = {
+            ctx.labels.get(d, d): c for d, c in zip(datasets, DTO_VENN_COLORS)
+        }
         panels = []
         sets = fetch_target_sets(conn, datasets, tf, top_n, filters) if tf else {}
         if any(sets.values()):
@@ -80,13 +102,16 @@ def register_fig10(
                 datasets,
                 title=f"{heading} — {ctx.reg_labels.get(tf, tf)}, top {top_n}",
                 colors=palette,
+                labels_around=True,
             )
             panels.append(
                 ui.div(
                     matplotlib_svg_html(
                         mpl_fig,
                         alt=f"Top-{top_n} target Venn, {ctype}, {tf}",
-                        filename=f"Fig2A_venn_{ctype}_{tf}_top{top_n}",
+                        filename=(
+                            f"{_VENN_PREFIX[ctype]}_venn_{ctype}_{tf}_top{top_n}"
+                        ),
                     ),
                     style="flex: 1 1 0; min-width: 380px;",
                 )
@@ -100,7 +125,11 @@ def register_fig10(
             panels.append(
                 ui.div(
                     figure_html(
-                        fig, filename=f"Fig2B_shared_targets_{ctype}_top{top_n}"
+                        fig,
+                        filename=(
+                            f"{_boxes_prefix(ctype, top_n)}_shared_targets_{ctype}"
+                            f"_top{top_n}"
+                        ),
                     ),
                     style="flex: 1 1 0; min-width: 520px;",
                 )

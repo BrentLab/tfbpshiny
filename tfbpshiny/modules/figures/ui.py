@@ -221,15 +221,54 @@ def figures_ui() -> ui.Tag:
             ),
             ui.output_ui("fig_dto_venn"),
             workspace_heading(
-                "Figure 2C-F: Agreement among datasets of the same type: enrichment of"
-                " top-N overlap for the selected TF (C) and weighted across TFs"
-                " (D-F)."
+                "Figure 2A,B,F,G: Top-N targets shared between datasets, for the"
+                " selected TF (A) and across all TFs (B, F, G)."
+            ),
+            sidebar_text(
+                ui.p(
+                    "The targets each dataset ranks in its top N (the Top N"
+                    " selector), for the selected TF as a Venn diagram on the left"
+                    " and, on the right, the distribution across TFs of how many"
+                    " targets each pair of datasets has in common. This is the raw"
+                    " overlap behind Figures 2C-E and 2H, which reports it as enrichment over"
+                    " chance, and each pair keeps its colour there."
+                ),
+                ui.p(
+                    ui.tags.strong("Manuscript panels. "),
+                    "With the default Top N of 10, the binding row gives panels A"
+                    " (Venn, selected TF) and B (box plot), and the perturbation"
+                    " row's box plot gives panel F. Choose Top N = 50 to get panel"
+                    " G. The perturbation Venn is not in the manuscript.",
+                ),
+                ui.p(
+                    ui.tags.em(
+                        "Binding datasets are the 500bp Calling Cards promoter"
+                        " enrichment and ChIP-exo and ChEC-seq peak calling. Samples"
+                        " follow the dataset filters, which by default leave one"
+                        " sample per TF in each dataset."
+                    )
+                ),
+            ),
+            ui.output_ui("fig_shared_targets_binding"),
+            ui.output_ui("fig_shared_targets_perturbation"),
+            workspace_heading(
+                "Figure 2C,D,E,H: Agreement among datasets of the same type:"
+                " enrichment of top-N overlap for the selected TF (C) and weighted"
+                " across TFs (D, E, H)."
             ),
             sidebar_text(
                 ui.p(
                     "How much two datasets of the same type agree, measured as the"
                     " overlap of their top-N target sets against the overlap chance"
                     " would give. Zero means no better than chance."
+                ),
+                ui.p(
+                    ui.tags.strong("Manuscript panels. "),
+                    "With the default half-life of 10, the binding row gives panels"
+                    " C (curve, selected TF) and D (box plot), and the perturbation"
+                    " row's box plot gives panel H. Set the binding half-life slider"
+                    " to 50 to get panel E. The perturbation curve is not in the"
+                    " manuscript.",
                 ),
                 ui.p(
                     ui.tags.em(
@@ -399,30 +438,6 @@ def figures_ui() -> ui.Tag:
                 ),
             ),
             ui.output_ui("fig_method_boxes"),
-            workspace_heading(
-                "Figure 2A-B: Top-N targets shared between datasets, for the selected"
-                " TF (A) and across all TFs (B)."
-            ),
-            sidebar_text(
-                ui.p(
-                    "The targets each dataset ranks in its top N (the Top N"
-                    " selector), for the selected TF as a Venn diagram on the left"
-                    " and, on the right, the distribution across TFs of how many"
-                    " targets each pair of datasets has in common. This is the raw"
-                    " overlap behind Figure 2C-F, which reports it as enrichment over"
-                    " chance, and each pair keeps its Figure 2C-F colour."
-                ),
-                ui.p(
-                    ui.tags.em(
-                        "Binding datasets are the 500bp Calling Cards promoter"
-                        " enrichment and ChIP-exo and ChEC-seq peak calling. Samples"
-                        " follow the dataset filters, which by default leave one"
-                        " sample per TF in each dataset."
-                    )
-                ),
-            ),
-            ui.output_ui("fig_shared_targets_binding"),
-            ui.output_ui("fig_shared_targets_perturbation"),
         ),
     )
 

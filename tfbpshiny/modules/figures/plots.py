@@ -432,6 +432,42 @@ DTO_VENN_LAYOUT_DEFAULT = "default"
 DTO_VENN_LAYOUT_COST_BASED = "cost_based"
 
 
+def _separate_labels(fig: Any, ax: Any, labels: list[Any]) -> None:
+    """
+    Nudge circle labels sideways until none overlaps another.
+
+    matplotlib_venn puts each label at a fixed offset from its circle, so two labels
+    collide when their circles are close (for example two small, adjacent circles).
+    Each overlapping pair is pushed apart horizontally by half the overlap plus a small
+    gap; a few passes settle three labels.
+
+    :param fig: The matplotlib figure holding ``ax``.
+    :param ax: The Venn axes.
+    :param labels: The circle label ``Text`` artists.
+
+    """
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    renderer = FigureCanvasAgg(fig).get_renderer()
+    gap_px = 6.0
+    for _ in range(5):
+        moved = False
+        ordered = sorted(labels, key=lambda t: t.get_window_extent(renderer).x0)
+        for left, right in zip(ordered, ordered[1:]):
+            lb, rb = left.get_window_extent(renderer), right.get_window_extent(renderer)
+            overlap_y = min(lb.y1, rb.y1) - max(lb.y0, rb.y0)
+            overlap_x = lb.x1 - rb.x0 + gap_px
+            if overlap_y > 0 and overlap_x > 0:
+                inv = ax.transData.inverted()
+                dx = inv.transform((overlap_x / 2, 0))[0] - inv.transform((0, 0))[0]
+                for text, sign in ((left, -1), (right, 1)):
+                    x, y = text.get_position()
+                    text.set_position((x + sign * dx, y))
+                moved = True
+        if not moved:
+            break
+
+
 def dto_venn_figure(
     sets: dict[str, set[str]],
     labels: dict[str, str],
@@ -535,6 +571,7 @@ def dto_venn_figure(
         # One size for everything: circle names, region counts and the title.
         for text in ax.texts:
             text.set_fontsize(text_size)
+        _separate_labels(fig, ax, [t for t in (v.set_labels if v else []) if t is not None])
     else:
         # Circle labels sit beside their circles, so they run into each other whenever
         # two circles are close or one is small. A legend below the diagram never

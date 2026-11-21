@@ -12,22 +12,24 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Changed
 
 - Figures tab section titles carry the manuscript's figure labels (Figure 1B-D, 1E-G,
-  1H-J, 1K-M, 2C-F and 2A-B, Supplemental Figure S3) with a one-line caption, and text
+  1H-J, 1K-M, 2A,B,F,G, 2C,D,E,H and Supplemental Figure S3) with a one-line caption, and text
   that referred to other figures by number now uses those labels. The three
   promoter-definition and method sections have no manuscript figure yet and are
-  titled by content.
+  titled by content. Sections 2A,B,F,G and 2C,D,E,H say which panels the default
+  settings give and how to get the rest.
   Downloaded figure files are named to match (`Fig1B_rank_response_...`,
   `Fig1E_top10_responsive_...`, `FigS3_authors_bound`, `Fig1H-J_dto_significance`,
-  `Fig1K_dto_venn_...`, `Fig2A_venn_...`, `Fig2B_shared_targets_...`,
-  `Fig2C_agreement_curve_...`, `Fig2D-E_agreement_weighted_...`), and the three
+  `Fig1K_dto_venn_...`, `Fig2A_venn_...`, `Fig2B_shared_targets_...` (`Fig2F`/`Fig2G` for
+  perturbation at Top N 10/50), `Fig2C_agreement_curve_...`, `Fig2D-E_agreement_weighted_...`,
+  `Fig2H_agreement_weighted_perturbation_...`), and the three
   unnumbered sections by content (`promoter_definitions_...`, `peak_vs_enrichment_...`).
 - The Figures tab's Top N selector now starts at 10 (`FIGURES_DEFAULT_TOP_N`); the
   other pages keep 25. Text and axis labels that name the cutoff write it as a capital
   N ("top-N", "(N)", hover "N=").
-- Figures 1K-M (the DTO-significance Venns) are drawn in red, green and blue again,
-  as in the manuscript, instead of the per-dataset colours, with each circle's name
-  beside it (method only, no year; the panel titles keep the year) instead of a colour
-  key below; Figure 2A keeps its colours and key.
+- The Venn diagrams of Figures 1K-M and 2A share the manuscript's style: red, green and
+  blue circles (instead of the per-dataset colours), each circle's name beside it (method
+  only, no year; the panel titles keep it) instead of a colour key below, and one larger
+  text size throughout.
 - The Figures tab's TF selector is labelled "Selected TF" (it was "Featured TF"), and the
   titles and descriptions that name it say "selected TF".
 - **Rebuild required for figure 10.** ChIP-exo and ChEC-seq use peak calling
