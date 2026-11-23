@@ -50,7 +50,7 @@ FIG1_BOTTOM_MARGIN = 60
 #: Category labels slope from top left to bottom right (Figures 1E-G and 1H-J).
 FIG1_TICK_ANGLE = 30
 #: Height (px) of the Figure 2 panels (curve, weighted box, shared-targets box) and their top margin.
-FIG2_PANEL_HEIGHT = 400
+FIG2_PANEL_HEIGHT = 420
 #: Figure 2's box-plot category labels run vertically (reading bottom to top, like the y-axis
 #: title), so the panels can be narrow and the curve panel wide.
 FIG2_TICK_ANGLE = -90
@@ -301,12 +301,11 @@ def method_labels(labels: list[str]) -> dict[str, str]:
 
 
 #: Abbreviations for the dataset-pair labels of Figure 2 (4 columns of ~315 units leave no
-#: room for "Calling Cards vs ChEC-seq"): CC = Calling Cards, exo = ChIP-exo, OE = overexpression.
+#: room for "Calling Cards vs ChEC-seq"): CC = Calling Cards, ZEV = the ZEV overexpression data.
 _PAIR_ABBREVIATIONS = (
     ("Calling Cards", "CC"),
     ("ChEC-seq", "ChEC"),
-    ("ChIP-exo", "exo"),
-    ("Overexpression", "OE"),
+    ("Overexpression", "ZEV"),
 )
 
 
@@ -892,9 +891,11 @@ def agreement_curve_figure(
         )
     # No explicit width: the caller sizes it to half the row. Legend inside, since
     # an outside one would eat a large share of that half.
-    # Bottom right: the curves fall from the top left, leaving that corner free.
-    legend = inside_legend(y=0.04, yanchor="bottom")
-    legend["font"]["size"] = 16  # same size as the tick labels
+    # Top right: the curves fall from the top left. A little smaller than the tick labels
+    # so the four rows stay compact and clear of the lines.
+    legend = inside_legend()
+    legend["font"]["size"] = 14
+    legend["tracegroupgap"] = 0
     fig.update_layout(
         autosize=True,
         legend=legend,

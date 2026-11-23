@@ -252,7 +252,7 @@ def test_figure_6_curve_legend_uses_method_only_names_in_the_same_colours() -> N
     colours = _pair_colors([pair, other])
     lines = {t.name: t.line.color for t in fig.data if t.yaxis != "y2"}
     assert lines == {
-        "ChEC vs exo": colours[pair],
+        "ChEC vs ChIP-exo": colours[pair],
         "CC vs ChEC": colours[other],
     }
     assert any(t.name == "weight (half-life 10)" for t in fig.data)
@@ -284,7 +284,7 @@ def test_pair_box_figures_show_short_labels_in_figure_6_colours() -> None:
     for fig in (agree, shared):
         names = {t.name: t.line.color for t in fig.data}
         assert names == {
-            "ChEC vs exo": colours[pair],
+            "ChEC vs ChIP-exo": colours[pair],
             "CC vs ChEC": colours[other],
         }
 
@@ -547,9 +547,7 @@ def test_legends_sit_inside_the_plotting_area() -> None:
         legend = fig.layout.legend
         assert 0.0 <= legend.x <= 1.0
         assert 0.0 <= legend.y <= 1.0
-        # Figure 1's legend is top right; Figure 6's curve legend is bottom right.
-        expected_y = "top" if fig is rank else "bottom"
-        assert legend.xanchor == "right" and legend.yanchor == expected_y
+        assert legend.xanchor == "right" and legend.yanchor == "top"
         # Translucent, so a line passing under it stays visible.
         assert legend.bgcolor.startswith("rgba")
 
