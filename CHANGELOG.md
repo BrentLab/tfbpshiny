@@ -42,6 +42,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   data; ChIP-exo and ChEC stay spelled out) and run vertically, titles are short ("Binding: all TFs", the n is dropped) and centred
   over the panel, the curve's x ticks step by 50 and its legend (size 14, compact) sits top right, and the
   panels are 420 high. Figure 2A's Venn is drawn smaller.
+- Figure 2C's legend lists the pairs alphabetically by their short label (CC vs ChEC, CC vs ChIP-exo,
+  ChEC vs ChIP-exo); the lines keep their drawing order and colours.
 - The Figures tab's TF selector is labelled "Selected TF" (it was "Featured TF"), and the
   titles and descriptions that name it say "selected TF".
 - **Rebuild required for figure 10.** ChIP-exo and ChEC-seq use peak calling

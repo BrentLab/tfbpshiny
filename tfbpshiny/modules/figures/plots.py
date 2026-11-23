@@ -828,6 +828,9 @@ def agreement_curve_figure(
     fig = go.Figure()
     colors = _pair_colors(list(df["pair"].unique()))
     short = pair_labels(list(df["pair"].unique()))
+    # Legend rows run alphabetically by the short label (CC vs ChEC, CC vs ChIP-exo, ChEC vs
+    # ChIP-exo); the lines keep their drawing order, so only the legend is reordered.
+    legend_rank = {p: r for r, p in enumerate(sorted(short, key=short.get), start=1)}
     for pair in sorted(df["pair"].unique()):
         sub = df[df["pair"] == pair].sort_values("top_n")
         fig.add_trace(
@@ -836,6 +839,7 @@ def agreement_curve_figure(
                 y=sub["log2_enrichment"],
                 mode="lines+markers",
                 name=short[pair],
+                legendrank=legend_rank[pair],
                 line=dict(width=3, color=colors[pair]),
                 marker=dict(size=8, color=colors[pair]),
                 hovertemplate=f"{short[pair]}<br>N=%{{x}}<br>%{{y:.2f}}<extra></extra>",
