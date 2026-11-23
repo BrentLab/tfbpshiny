@@ -103,7 +103,7 @@ def register_fig10(
                 title=f"{heading}: {ctx.reg_symbols.get(tf, tf)}, top {top_n}",
                 colors=palette,
                 labels_around=True,
-                figsize=(3.6, 3.4),  # fits a 285-wide column in Figure 2
+                figsize=(3.4, 3.2),  # fits a 285-wide column in Figure 2
             )
             panels.append(
                 ui.div(
