@@ -38,6 +38,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Figure 1: B-D titles name the TF by symbol only (no locus tag) and only the first panel draws the legend
   (size 16); H-J subplot titles are the dataset name, their category labels drop the year and slope like
   E-G's (30 degrees); the remaining " — " in panel titles (all-TFs boxes, S3) became a colon.
+- Figure 2 panels: dataset-pair labels are abbreviated (CC = Calling Cards, exo = ChIP-exo, OE =
+  overexpression) and run vertically, titles are short ("Binding: all TFs", the n is dropped) and centred
+  over the panel, the curve's x ticks step by 50 and its legend sits bottom right at size 16, and the
+  panels are 400 high. Figure 2A's Venn is drawn smaller.
 - The Figures tab's TF selector is labelled "Selected TF" (it was "Featured TF"), and the
   titles and descriptions that name it say "selected TF".
 - **Rebuild required for figure 10.** ChIP-exo and ChEC-seq use peak calling

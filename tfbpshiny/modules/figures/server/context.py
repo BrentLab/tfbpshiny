@@ -43,8 +43,8 @@ TWO_PANEL_ROW = {
 
 #: Panel headings for the two comparison types of figures 6 and 10.
 AGREEMENT_HEADINGS: dict[str, str] = {
-    "binding": "Binding vs. binding",
-    "perturbation": "Perturbation vs. perturbation",
+    "binding": "Binding",
+    "perturbation": "Perturbation",
 }
 
 

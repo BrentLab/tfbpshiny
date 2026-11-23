@@ -100,9 +100,10 @@ def register_fig10(
                 sets,
                 ctx.labels,
                 datasets,
-                title=f"{heading}: {ctx.reg_labels.get(tf, tf)}, top {top_n}",
+                title=f"{heading}: {ctx.reg_symbols.get(tf, tf)}, top {top_n}",
                 colors=palette,
                 labels_around=True,
+                figsize=(3.6, 3.4),  # fits a 285-wide column in Figure 2
             )
             panels.append(
                 ui.div(
@@ -118,9 +119,8 @@ def register_fig10(
             )
         df = fetch_shared_targets(conn, ctype, datasets, top_n, filters)
         if not df.empty:
-            n_tfs = df["regulator_locus_tag"].nunique()
             fig = shared_targets_box_figure(
-                df, top_n=top_n, title=f"{heading}: all TFs (n={n_tfs})"
+                df, top_n=top_n, title=f"{heading}: all TFs"
             )
             panels.append(
                 ui.div(

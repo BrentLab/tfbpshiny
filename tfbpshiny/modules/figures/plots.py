@@ -49,6 +49,11 @@ FIG1_TOP_MARGIN = 45
 FIG1_BOTTOM_MARGIN = 60
 #: Category labels slope from top left to bottom right (Figures 1E-G and 1H-J).
 FIG1_TICK_ANGLE = 30
+#: Height (px) of the Figure 2 panels (curve, weighted box, shared-targets box) and their top margin.
+FIG2_PANEL_HEIGHT = 400
+#: Figure 2's box-plot category labels run vertically (reading bottom to top, like the y-axis
+#: title), so the panels can be narrow and the curve panel wide.
+FIG2_TICK_ANGLE = -90
 
 FIG1_RANK_RESPONSE_Y: tuple[float, float] = (-4.0, 104.0)
 
@@ -295,6 +300,26 @@ def method_labels(labels: list[str]) -> dict[str, str]:
     return {k: (v if counts[v] == 1 else k) for k, v in mapping.items()}
 
 
+#: Abbreviations for the dataset-pair labels of Figure 2 (4 columns of ~315 units leave no
+#: room for "Calling Cards vs ChEC-seq"): CC = Calling Cards, exo = ChIP-exo, OE = overexpression.
+_PAIR_ABBREVIATIONS = (
+    ("Calling Cards", "CC"),
+    ("ChEC-seq", "ChEC"),
+    ("ChIP-exo", "exo"),
+    ("Overexpression", "OE"),
+)
+
+
+def pair_labels(pairs: list[str]) -> dict[str, str]:
+    """Pair label -> its method-only, abbreviated form (e.g. ``CC vs exo``)."""
+    out = {}
+    for pair, text in method_labels(pairs).items():
+        for long, short in _PAIR_ABBREVIATIONS:
+            text = text.replace(long, short)
+        out[pair] = text
+    return out
+
+
 def percent_responsive_boxes(
     df: pd.DataFrame,
     labels: dict[str, str],
@@ -501,6 +526,7 @@ def dto_venn_figure(
     layout: str = DTO_VENN_LAYOUT_DEFAULT,
     colors: dict[str, str] | None = None,
     labels_around: bool = False,
+    figsize: tuple[float, float] = (5.5, 5.0),
 ) -> tuple[Any, bool]:
     """
     Three-set Venn of regulators (or targets), as a matplotlib figure.
@@ -525,6 +551,7 @@ def dto_venn_figure(
     :param labels_around: Name each circle beside it (as in the manuscript's Figures
         1K-M) instead of in a colour key below the diagram. Beside-circle labels can
         run into each other when two circles are close or one is small.
+    :param figsize: Figure size in inches; smaller shrinks the circles but not the text.
     :returns: ``(figure, proportional)``: the ``matplotlib.figure.Figure``, and whether
         the circle areas are proportional to the set sizes (``False`` when the
         default layout had to fall back to equal circles).
@@ -536,7 +563,7 @@ def dto_venn_figure(
     from matplotlib_venn import venn3
     from matplotlib_venn.layout.venn3 import DefaultLayoutAlgorithm, cost_based
 
-    fig = Figure(figsize=(5.5, 5.0))
+    fig = Figure(figsize=figsize)
     ax = fig.subplots()
     ordered = [sets.get(b, set()) for b in binding_order]
     names = tuple(labels.get(b, b) for b in binding_order)
@@ -778,7 +805,7 @@ def agreement_curve_figure(
     df: pd.DataFrame,
     *,
     title: str | None = None,
-    height: int = 560,
+    height: int = FIG2_PANEL_HEIGHT,
     half_life: int | None = None,
 ) -> go.Figure:
     """
@@ -801,7 +828,7 @@ def agreement_curve_figure(
     """
     fig = go.Figure()
     colors = _pair_colors(list(df["pair"].unique()))
-    short = method_labels(list(df["pair"].unique()))
+    short = pair_labels(list(df["pair"].unique()))
     for pair in sorted(df["pair"].unique()):
         sub = df[df["pair"] == pair].sort_values("top_n")
         fig.add_trace(
@@ -840,7 +867,7 @@ def agreement_curve_figure(
     # and a tick at every cutoff reads more directly than a log scale's own ticks.
     # The range starts at 0 -- not the smallest cutoff (10) -- so the curve's rise
     # from the origin is shown, not cropped.
-    fig.update_xaxes(type="linear", dtick=FIG6_TOP_N_DTICK, range=list(FIG6_TOP_N_X))
+    fig.update_xaxes(type="linear", dtick=50, range=list(FIG6_TOP_N_X))
     # Horizontal gridlines add clutter on a line plot with several series already
     # distinguishing themselves by trend, not by reading exact values off a shared
     # scale the way the box plot's one-series-per-x-category layout benefits from.
@@ -865,10 +892,14 @@ def agreement_curve_figure(
         )
     # No explicit width: the caller sizes it to half the row. Legend inside, since
     # an outside one would eat a large share of that half.
+    # Bottom right: the curves fall from the top left, leaving that corner free.
+    legend = inside_legend(y=0.04, yanchor="bottom")
+    legend["font"]["size"] = 16  # same size as the tick labels
     fig.update_layout(
         autosize=True,
-        legend=inside_legend(),
-        margin=dict(l=80, r=70, t=70, b=70),
+        legend=legend,
+        margin=dict(l=70, r=65, t=FIG1_TOP_MARGIN, b=70),
+        title=dict(x=0.5, xref="container", xanchor="center"),
     )
     return fig
 
@@ -877,7 +908,7 @@ def agreement_box_figure(
     df: pd.DataFrame,
     *,
     title: str | None = None,
-    height: int = 560,
+    height: int = FIG2_PANEL_HEIGHT,
     half_life: int | None = None,
 ) -> go.Figure:
     """
@@ -898,7 +929,7 @@ def agreement_box_figure(
     )
     fig = go.Figure()
     colors = _pair_colors(list(df["pair"].unique()))
-    short = method_labels(list(df["pair"].unique()))
+    short = pair_labels(list(df["pair"].unique()))
     for pair in sorted(df["pair"].unique()):
         sub = df[df["pair"] == pair]
         fig.add_trace(
@@ -927,8 +958,12 @@ def agreement_box_figure(
     )
     fig.update_yaxes(range=list(FIG6_ENRICHMENT_Y))
     fig.add_hline(y=0, line_dash="dash", line_color="#888")
-    fig.update_xaxes(tickangle=-25, automargin=True)
-    fig.update_layout(autosize=True, margin=dict(l=80, r=40, t=80, b=140))
+    fig.update_xaxes(tickangle=FIG2_TICK_ANGLE, automargin=True)
+    fig.update_layout(
+        autosize=True,
+        margin=dict(l=70, r=12, t=FIG1_TOP_MARGIN, b=130),
+        title=dict(x=0.5, xref="container", xanchor="center"),
+    )
     return fig
 
 
@@ -937,7 +972,7 @@ def shared_targets_box_figure(
     *,
     top_n: int,
     title: str | None = None,
-    height: int = 520,
+    height: int = FIG2_PANEL_HEIGHT,
 ) -> go.Figure:
     """
     Distribution across TFs of the targets each dataset pair shares in its top N.
@@ -954,7 +989,7 @@ def shared_targets_box_figure(
     """
     fig = go.Figure()
     colors = _pair_colors(list(df["pair"].unique()))
-    short = method_labels(list(df["pair"].unique()))
+    short = pair_labels(list(df["pair"].unique()))
     for pair in sorted(df["pair"].unique()):
         sub = df[df["pair"] == pair]
         fig.add_trace(
@@ -978,8 +1013,12 @@ def shared_targets_box_figure(
     # The count is bounded by N, so the axis is pinned to it rather than fitted --
     # keeping every panel at one N comparable, and a box at the ceiling visible.
     fig.update_yaxes(range=[-0.02 * top_n, top_n * 1.02])
-    fig.update_xaxes(tickangle=-25, automargin=True)
-    fig.update_layout(autosize=True, margin=dict(l=80, r=40, t=80, b=140))
+    fig.update_xaxes(tickangle=FIG2_TICK_ANGLE, automargin=True)
+    fig.update_layout(
+        autosize=True,
+        margin=dict(l=70, r=12, t=FIG1_TOP_MARGIN, b=130),
+        title=dict(x=0.5, xref="container", xanchor="center"),
+    )
     return fig
 
 
