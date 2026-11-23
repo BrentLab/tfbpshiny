@@ -904,7 +904,6 @@ def agreement_curve_figure(
         autosize=True,
         legend=legend,
         margin=dict(l=70, r=65, t=FIG1_TOP_MARGIN, b=70),
-        title=dict(x=0.5, xref="container", xanchor="center"),
     )
     return fig
 
@@ -964,11 +963,7 @@ def agreement_box_figure(
     fig.update_yaxes(range=list(FIG6_ENRICHMENT_Y))
     fig.add_hline(y=0, line_dash="dash", line_color="#888")
     fig.update_xaxes(tickangle=FIG2_TICK_ANGLE, automargin=True)
-    fig.update_layout(
-        autosize=True,
-        margin=dict(l=70, r=12, t=FIG1_TOP_MARGIN, b=130),
-        title=dict(x=0.5, xref="container", xanchor="center"),
-    )
+    fig.update_layout(autosize=True, margin=dict(l=70, r=12, t=FIG1_TOP_MARGIN, b=130))
     return fig
 
 
@@ -1019,11 +1014,7 @@ def shared_targets_box_figure(
     # keeping every panel at one N comparable, and a box at the ceiling visible.
     fig.update_yaxes(range=[-0.02 * top_n, top_n * 1.02])
     fig.update_xaxes(tickangle=FIG2_TICK_ANGLE, automargin=True)
-    fig.update_layout(
-        autosize=True,
-        margin=dict(l=70, r=12, t=FIG1_TOP_MARGIN, b=130),
-        title=dict(x=0.5, xref="container", xanchor="center"),
-    )
+    fig.update_layout(autosize=True, margin=dict(l=70, r=12, t=FIG1_TOP_MARGIN, b=130))
     return fig
 
 

@@ -40,7 +40,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   E-G's (30 degrees); the remaining " — " in panel titles (all-TFs boxes, S3) became a colon.
 - Figure 2 panels: dataset-pair labels are abbreviated (CC = Calling Cards, ZEV = the overexpression
   data; ChIP-exo and ChEC stay spelled out) and run vertically, titles are short ("Binding: all TFs", the n is dropped) and centred
-  over the panel, the curve's x ticks step by 50 and its legend (size 14, compact) sits top right, and the
+  over the plot, the curve's x ticks step by 50 and its legend (size 14, compact) sits top right, and the
   panels are 420 high. Figure 2A's Venn is drawn smaller.
 - Figure 2C's legend lists the pairs alphabetically by their short label (CC vs ChEC, CC vs ChIP-exo,
   ChEC vs ChIP-exo); the lines keep their drawing order and colours.
