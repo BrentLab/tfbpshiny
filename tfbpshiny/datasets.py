@@ -45,7 +45,13 @@ BINDING_DATASET_COLUMNS: dict[str, tuple[str, str]] = {
 #: threshold applies. These are the columns ``topn_results`` was scored on and the
 #: ones the responsiveness-preset labels name.
 #:
-#: degron uses ``padj`` (DESeq2 adjusted p-value). hackett keeps
+#: Every p-value used here is already FDR-adjusted, whatever the column is called.
+#: degron uses ``padj`` (DESeq2, Benjamini-Hochberg). kemmeren's ``pval`` is the limma
+#: p-value after Benjamini-Hochberg correction within each sample (the authors' GEO
+#: records say "P-values are Benjamini-Hochberg FDR corrected"; in the data, only 0.3%
+#: of genes in non-responsive mutants have p < 0.05 and most are > 0.9, which raw
+#: p-values would not give). hu_reimand's ``pval`` is FDR-adjusted across the whole
+#: array dataset (its dataset card says so). hackett keeps
 #: ``log2_shrunken_timecourses``: that is the column the authors call a response, even
 #: though it is 95% exactly zero (see :data:`PERTURBATION_CORRELATION_COLUMNS`).
 PERTURBATION_DATASET_COLUMNS: dict[str, tuple[str, str]] = {

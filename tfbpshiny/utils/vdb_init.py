@@ -117,7 +117,9 @@ ResponsivenessPreset = dict[str, tuple[float, float]]
 # Add or modify entries here to tune what counts as a "responsive" target. The keys
 # must be exactly ``tfbpshiny.datasets.PRESET_NAMES``; the columns each threshold
 # applies to are ``tfbpshiny.datasets.PERTURBATION_DATASET_COLUMNS`` (degron is
-# thresholded on ``padj``).
+# thresholded on ``padj``). All of those p-values are Benjamini-Hochberg FDR-adjusted
+# (kemmeren's ``pval`` too; see the note in ``PERTURBATION_DATASET_COLUMNS``), so 0.05
+# is an FDR cutoff in every dataset that has one.
 
 # Stringent applies one rule to every dataset: |effect| > 0.77 (log2(1.7), on each
 # dataset's own effect column) and p-value <= 0.05 (on its own p-value column). The
