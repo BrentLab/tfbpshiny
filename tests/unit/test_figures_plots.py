@@ -81,6 +81,15 @@ def test_rank_response_one_trace_per_binding_dataset(rank_df: pd.DataFrame) -> N
     assert len(rank_response_figure(partial, LABELS, list(BINDING_ORDER)).data) == 3
 
 
+def test_rank_response_x_ticks_are_the_topn_cutoffs(rank_df: pd.DataFrame) -> None:
+    """The x axis is labelled at 10, 25, 50, 75 and 100, with tick marks."""
+    sub = rank_df[rank_df.regulator_locus_tag == "YAL001C"]
+    xaxis = rank_response_figure(sub, LABELS, list(BINDING_ORDER)).layout.xaxis
+    assert list(xaxis.tickvals) == [10, 25, 50, 75, 100]
+    assert list(xaxis.ticktext) == ["10", "25", "50", "75", "100"]
+    assert xaxis.ticks == "outside"
+
+
 def test_rank_response_plots_n_not_top_n(rank_df: pd.DataFrame) -> None:
     """The x values come from `n`, which can exceed the nominal cutoff on ties."""
     sub = rank_df[rank_df.regulator_locus_tag == "YAL001C"].copy()

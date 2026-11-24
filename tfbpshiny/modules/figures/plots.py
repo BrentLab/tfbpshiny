@@ -64,6 +64,9 @@ FIG1_RANK_RESPONSE_Y: tuple[float, float] = (-4.0, 104.0)
 #: drawn whole.
 FIG1_RANK_X: tuple[float, float] = (0.0, 108.0)
 
+#: x-axis ticks of the rank-response panels: the five top-N cutoffs the build materializes.
+FIG1_RANK_TICKS: list[int] = [10, 25, 50, 75, 100]
+
 #: Figure 2, percent responsive among top-N binding targets. A percentage, padded by
 #: 2 points each side so markers sitting at exactly 0% or 100% are drawn whole rather
 #: than half clipped by the axis edge.
@@ -251,7 +254,13 @@ def rank_response_figure(
         axis="x",
     )
     fig.update_yaxes(range=list(FIG1_RANK_RESPONSE_Y))
-    fig.update_xaxes(range=list(FIG1_RANK_X))
+    fig.update_xaxes(
+        range=list(FIG1_RANK_X),
+        tickmode="array",
+        tickvals=FIG1_RANK_TICKS,
+        ticktext=[str(t) for t in FIG1_RANK_TICKS],
+        ticks="outside",
+    )
     # Curves fall from left to right, so the top-right corner is free.
     legend = inside_legend()
     legend["font"]["size"] = 16  # same size as the tick labels
