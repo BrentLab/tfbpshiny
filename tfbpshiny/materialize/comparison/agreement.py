@@ -152,6 +152,10 @@ def agreement_pair_select_sql(
     inside a tie the chosen subset remains arbitrary -- but it is the *same*
     arbitrary subset every run, which is what makes builds comparable.
 
+    **Duplicate probe rows are collapsed** for perturbation datasets (one row per sample,
+    regulator and target, the largest absolute effect), so each gene occurs once in a
+    top-N set.
+
     **Perturbation datasets are ranked by absolute effect**, so a knockout and an
     overexpression experiment are ordered by magnitude of response rather than sign and
     can be compared to each other.
@@ -205,6 +209,26 @@ def agreement_pair_select_sql(
     reg_clause_a = f"WHERE {' AND '.join(conditions_a)}"
     reg_clause_b = f"WHERE {' AND '.join(conditions_b)}"
 
+    # Microarray perturbation datasets (Kemmeren, Hackett, Hu/Reimand) measure some genes
+    # with several probes, so a target can appear twice in a sample. Left in, the gene
+    # could sit in a top-N list twice (the list then holds fewer than N distinct genes)
+    # and count twice in the intersection. Keep the row with the largest absolute effect,
+    # the rule ``topn.perturbation_stage_sql`` and ``topn_target_sets`` use, so every
+    # analysis treats duplicate probes the same way. Binding datasets have one row per
+    # target and are left alone.
+    dedup_a = dedup_b = ""
+    if comparison_type == "perturbation":
+        dedup_a = (
+            "QUALIFY ROW_NUMBER() OVER ("
+            f"PARTITION BY {sample_col_a}, regulator_locus_tag, target_locus_tag "
+            f"ORDER BY {expr_a} DESC NULLS LAST) = 1"
+        )
+        dedup_b = (
+            "QUALIFY ROW_NUMBER() OVER ("
+            f"PARTITION BY {sample_col_b}, regulator_locus_tag, target_locus_tag "
+            f"ORDER BY {expr_b} DESC NULLS LAST) = 1"
+        )
+
     n_list = ", ".join(f"({n})" for n in top_n_values)
     a_prefix = f"{hf_repo_a};{hf_config_a};".replace("'", "''")
     b_prefix = f"{hf_repo_b};{hf_config_b};".replace("'", "''")
@@ -226,8 +250,11 @@ def agreement_pair_select_sql(
                    PARTITION BY {sample_col_a}, regulator_locus_tag
                    ORDER BY {expr_a} {dir_a}, target_locus_tag
                ) AS rnk
-        FROM {view_a}
-        {reg_clause_a}
+        FROM (
+            SELECT * FROM {view_a}
+            {reg_clause_a}
+            {dedup_a}
+        ) AS src_a
     ),
     ranked_b AS (
         SELECT CAST({sample_col_b} AS VARCHAR) AS sample_id,
@@ -237,8 +264,11 @@ def agreement_pair_select_sql(
                    PARTITION BY {sample_col_b}, regulator_locus_tag
                    ORDER BY {expr_b} {dir_b}, target_locus_tag
                ) AS rnk
-        FROM {view_b}
-        {reg_clause_b}
+        FROM (
+            SELECT * FROM {view_b}
+            {reg_clause_b}
+            {dedup_b}
+        ) AS src_b
     ),
     sizes_a AS (
         SELECT a.sample_id, a.regulator_locus_tag, c.top_n,
