@@ -206,9 +206,12 @@ def test_default_selection_is_500bp_figure_datasets() -> None:
     from tfbpshiny.modules.figures.queries import AGREEMENT_DEFAULT_BINDING
 
     assert all(d.endswith("_500bp") for d in AGREEMENT_DEFAULT_BINDING)
-    assert [d for d in AGREEMENT_DEFAULT_BINDING if "peaks" in d] == [
-        "rossi_peaks_500bp",
-        "chec_m2025_peaks_500bp",
+    # promoter enrichment (ranked by -log Poisson p) for all three assays since 2026-11-30
+    assert not [d for d in AGREEMENT_DEFAULT_BINDING if "peaks" in d]
+    assert list(AGREEMENT_DEFAULT_BINDING) == [
+        "callingcards_500bp",
+        "rossi_500bp",
+        "chec_m2025_500bp",
     ]
 
 
@@ -369,10 +372,7 @@ def test_figure_six_defaults_to_500bp_promoter_enrichment() -> None:
         assert db in reg, f"{db} is not a registered db_name"
         promoter_set, method = reg[db]
         assert promoter_set == "500bp", f"{db} uses promoter set {promoter_set!r}"
-        expected = (
-            "promoter_enrichment" if db == "callingcards_500bp" else "peak_calling"
-        )
-        assert method == expected, f"{db} uses method {method!r}"
+        assert method == "promoter_enrichment", f"{db} uses method {method!r}"
 
 
 def test_figure_six_default_covers_every_assay_that_can_have_500bp() -> None:
@@ -408,8 +408,9 @@ def test_figure_six_default_covers_every_assay_that_can_have_500bp() -> None:
         for r in conn.execute(
             "SELECT db_name FROM dataset_registry"
             " WHERE promoter_set_id = '500bp'"
-            "   AND (binding_method_id = 'peak_calling'"
-            "        OR COALESCE(primary_db_name, db_name) = 'callingcards_500bp')"
+            "   AND binding_method_id = 'promoter_enrichment'"
+            "   AND COALESCE(primary_db_name, db_name) IN"
+            "       ('callingcards_500bp', 'rossi_500bp', 'chec_m2025_500bp')"
         ).fetchall()
     }
     assert available, "no 500 bp promoter-enrichment datasets in the registry"

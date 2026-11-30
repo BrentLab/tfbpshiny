@@ -215,16 +215,15 @@ PROMOTER_ENRICHMENT_500BP: tuple[str, ...] = (
     "chec_m2025_500bp",
 )
 
-#: The binding datasets the Figures tab draws (figures 1, 2, 4, 5, 6 and 10): Calling
-#: Cards promoter enrichment, plus ChIP-exo and ChEC-seq peak calling, all over the
-#: 500bp start-codon window. Calling Cards has no peak-calling arm. Figures 3 and 9
-#: choose their own datasets, and figures 7 and 8 resolve variants per promoter set
-#: from :data:`PROMOTER_ENRICHMENT_500BP`'s primaries.
-FIGURE_MODULE_DEFAULT_BINDING_DATASETS: tuple[str, ...] = (
-    "callingcards_500bp",
-    "rossi_peaks_500bp",
-    "chec_m2025_peaks_500bp",
-)
+#: The binding datasets the Figures tab draws (figures 1, 2, 4, 5, 6 and 10): promoter
+#: enrichment for Calling Cards, ChIP-exo and ChEC-seq, all over the 500bp start-codon
+#: window and all ranked by -log Poisson p-value (2026-11-30; they were ChIP-exo and
+#: ChEC-seq peak calling before, until the method comparison showed promoter enrichment
+#: ranked this way is at least as predictive of perturbation response). The authors' own
+#: peak calls remain available as the "bound" definition of the authors'-criteria figure.
+#: Figures 3 and 9 choose their own datasets, and figures 7 and 8 resolve variants per
+#: promoter set from :data:`PROMOTER_ENRICHMENT_500BP`'s primaries.
+FIGURE_MODULE_DEFAULT_BINDING_DATASETS: tuple[str, ...] = PROMOTER_ENRICHMENT_500BP
 
 #: The headline perturbation datasets, in display order.
 HEADLINE_PERTURBATION: tuple[str, ...] = ("kemmeren", "hackett", "degron")
@@ -240,13 +239,12 @@ def figure_method(primary: str) -> str:
     Binding method the Figures tab uses for an assay primary in figures 7 and 8.
 
     :param primary: Assay primary db_name, e.g. ``'rossi_500bp'``.
-    :returns: ``'peak_calling'`` for assays with a peak-calling arm, otherwise
-        ``'promoter_enrichment'`` (Calling Cards).
+    :returns: ``'promoter_enrichment'`` for every assay (it was peak calling for the
+        assays that have a peak-calling arm until 2026-11-30; see
+        :data:`FIGURE_MODULE_DEFAULT_BINDING_DATASETS`).
 
     """
-    return (
-        "peak_calling" if primary in METHOD_COMPARISON_ASSAYS else "promoter_enrichment"
-    )
+    return "promoter_enrichment"
 
 
 # ---------------------------------------------------------------------------

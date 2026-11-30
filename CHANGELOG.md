@@ -11,6 +11,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- The Figures tab now draws promoter enrichment for all three assays (Calling Cards,
+  ChIP-exo, ChEC-seq; `callingcards_500bp`, `rossi_500bp`, `chec_m2025_500bp`) instead of
+  ChIP-exo and ChEC-seq peak calling, and promoter-enrichment and Calling Cards datasets
+  rank by -log Poisson p-value (`log_poisson_pval`, finite for every row) rather than the
+  enrichment score or the linear p-value. The authors' own peak calls stay as the "bound"
+  definition of the authors'-criteria figure. Precomputed DTO results already exist for
+  these datasets and rank on the same column.
+
 - Figures tab section titles carry the manuscript's figure labels (Figure 1B-D, 1E-G,
   1H-J, 1K-M, 2A,B,F,G, 2C,D,E,H and Supplemental Figure S3) with a one-line caption, and text
   that referred to other figures by number now uses those labels. The three
