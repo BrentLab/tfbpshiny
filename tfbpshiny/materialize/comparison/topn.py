@@ -487,6 +487,14 @@ def perturbation_stage_sql(perturbation_view: str) -> tuple[str, dict[str, Any]]
     column emit ``NULL`` for it; stage C is told separately not to threshold on it, so a
     NULL can never be silently read as "passes".
 
+    **One row per (sample, regulator, target).** Kemmeren, Hackett and Hu/Reimand measure
+    some genes with several probes, so a target can appear twice in one sample. Left in,
+    such a gene counted twice toward ``n`` and ``n_responsive`` in stage C, and a list
+    could end up with more rows than genes. The row with the largest absolute effect is
+    kept (then the smallest p-value), the same rule ``topn_target_sets`` uses, so the
+    top-N counts and the Venn / overlap lists agree. Datasets with one row per target
+    (the degron RNA-seq) are unaffected.
+
     :param perturbation_view: Perturbation dataset name (DuckDB view name).
     :returns: ``(sql, params)`` producing ``perturbation_sample_id``,
         ``regulator_locus_tag``, ``target_locus_tag``, ``effect``, ``pvalue``.
@@ -512,6 +520,12 @@ def perturbation_stage_sql(perturbation_view: str) -> tuple[str, dict[str, Any]]
         p.{effect_col}       AS effect,
         {pvalue_expr}::DOUBLE AS pvalue
     FROM {perturbation_view} p
+    QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY p.sample_id, p.regulator_locus_tag, p.target_locus_tag
+        ORDER BY ABS(p.{effect_col}) DESC NULLS LAST,
+                 {pvalue_expr} ASC NULLS LAST,
+                 p.{effect_col} DESC NULLS LAST
+    ) = 1
     """
     return sql, {}
 

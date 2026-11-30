@@ -223,3 +223,26 @@ def test_an_unknown_tie_rule_is_rejected() -> None:
     conn = _conn([1.0])
     with pytest.raises(ValueError, match="tie_rule"):
         _staged(conn, 5, "median_rank")
+
+
+def test_perturbation_stage_keeps_one_row_per_target_with_strongest_effect() -> None:
+    """A gene measured by two probes in one sample must appear once, as its strongest row."""
+    conn = duckdb.connect(":memory:")
+    conn.execute(
+        "CREATE TABLE kemmeren (sample_id INT, regulator_locus_tag VARCHAR,"
+        " target_locus_tag VARCHAR, Madj DOUBLE, pval DOUBLE)"
+    )
+    conn.executemany(
+        "INSERT INTO kemmeren VALUES (?, ?, ?, ?, ?)",
+        [
+            (1, "R1", "T1", 0.2, 0.40),   # two probes for T1: weaker row ...
+            (1, "R1", "T1", -1.5, 0.01),  # ... and stronger row (sign ignored)
+            (1, "R1", "T2", 0.3, 0.30),   # one probe
+            (2, "R1", "T1", 0.9, 0.02),   # a different sample is a different measurement
+        ],
+    )
+    sql, params = perturbation_stage_sql("kemmeren")
+    df = conn.execute(sql, params).df().sort_values(["perturbation_sample_id", "target_locus_tag"])
+    assert len(df) == 3
+    row = df[(df.perturbation_sample_id == "1") & (df.target_locus_tag == "T1")].iloc[0]
+    assert (row.effect, row.pvalue) == (-1.5, 0.01)
