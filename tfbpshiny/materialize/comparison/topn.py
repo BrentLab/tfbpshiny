@@ -49,28 +49,28 @@ HARBISON_DEDUP_CTE = """
 BINDING_TOPN_CONFIGS: dict[str, dict[str, Any]] = {
     "callingcards_kang": dict(
         binding_sample_col="sample_id",
-        rank_col="poisson_pval",
+        rank_col="log_poisson_pval",
         rank_asc=True,
         target_blacklist=CC_TARGET_BLACKLIST,
         binding_dedup_cte="",
     ),
     "callingcards_mindel": dict(
         binding_sample_col="sample_id",
-        rank_col="poisson_pval",
+        rank_col="log_poisson_pval",
         rank_asc=True,
         target_blacklist=CC_TARGET_BLACKLIST,
         binding_dedup_cte="",
     ),
     "callingcards_500bp": dict(
         binding_sample_col="sample_id",
-        rank_col="poisson_pval",
+        rank_col="log_poisson_pval",
         rank_asc=True,
         target_blacklist=CC_TARGET_BLACKLIST,
         binding_dedup_cte="",
     ),
     "callingcards_intergenic": dict(
         binding_sample_col="sample_id",
-        rank_col="poisson_pval",
+        rank_col="log_poisson_pval",
         rank_asc=True,
         target_blacklist=CC_TARGET_BLACKLIST,
         binding_dedup_cte="",
@@ -82,31 +82,42 @@ BINDING_TOPN_CONFIGS: dict[str, dict[str, Any]] = {
         target_blacklist=(),
         binding_dedup_cte=HARBISON_DEDUP_CTE,
     ),
+    # Calling Cards (``callingcards*``) also ranks on ``log_poisson_pval`` (2026-11-30, was the linear
+    # ``poisson_pval``, which underflows to exactly 0 for a few hundred targets per config and tied them at the very
+    # top of a TF's list); this matches the dataset-agreement analysis.
+    #
+    # Promoter-enrichment datasets (``rossi*``, ``chec_m2025*`` without ``_peaks``) rank on
+    # ``log_poisson_pval`` ascending, i.e. by the Poisson p-value of the promoter's signal against the
+    # control, most significant first. This replaced the raw ``enrichment`` score (2026-11-30): ranked this
+    # way the promoter-enrichment arm is at least as predictive of perturbation response as the peak-
+    # calling arm, where ranking by enrichment made it look worse (see the Figure 3 analysis). The log
+    # column is computed in log space, so it stays finite and distinct where the linear ``poisson_pval``
+    # underflows to 0 (11% of ChEC-seq rows), which would otherwise create enormous ties at the top.
     "chec_m2025": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
     "chec_m2025_mindel": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
     "chec_m2025_500bp": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
     "chec_m2025_intergenic": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
@@ -119,29 +130,29 @@ BINDING_TOPN_CONFIGS: dict[str, dict[str, Any]] = {
     ),
     "rossi": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
     "rossi_mindel": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
     "rossi_500bp": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
     "rossi_intergenic": dict(
         binding_sample_col="sample_id",
-        rank_col="enrichment",
-        rank_asc=False,
+        rank_col="log_poisson_pval",
+        rank_asc=True,
         target_blacklist=(),
         binding_dedup_cte="",
     ),
