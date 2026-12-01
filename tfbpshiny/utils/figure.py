@@ -284,8 +284,8 @@ def matplotlib_svg_html(
             href=src,
             download=f"{filename}.svg",
             class_="btn btn-sm btn-outline-secondary",
-            # `margin-top: auto` pins the link to the bottom of a stretched container, so
-            # a row of figures of different heights shares one button baseline.
+            # `margin-top: auto` pins the link to the bottom of a stretched container,
+            # so a row of figures of different heights shares one button baseline.
             style="margin-top: auto;",
         ),
         style=(

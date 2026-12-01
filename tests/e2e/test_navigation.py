@@ -39,6 +39,9 @@ def test_navigate_to_figures(page: Page, app):
     expect(
         page.get_by_role(
             "heading",
-            name="Figure 1B-D: Fraction of most strongly bound promoters that respond to perturbation of the selected TF.",
+            name=(
+                "Figure 1B-D: Fraction of most strongly bound promoters that respond to"
+                " perturbation of the selected TF."
+            ),
         )
     ).to_be_visible()

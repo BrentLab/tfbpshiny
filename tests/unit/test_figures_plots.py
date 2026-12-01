@@ -21,8 +21,8 @@ from tfbpshiny.modules.figures.queries import (  # noqa: E402
 )
 
 #: Stand-in for `dataset_labels()`. Every promoter variant shares its assay's
-#: base_label, which is what the colour maps are keyed on, so the 700bp Truncated and 500 bp
-#: entries of one assay deliberately map to the same string.
+#: base_label, which is what the colour maps are keyed on, so the 700bp Truncated and
+#: 500 bp entries of one assay deliberately map to the same string.
 LABELS = {
     "harbison": "2004 ChIP-chip",
     "callingcards_kang": "2026 Calling Cards",
@@ -699,7 +699,6 @@ def test_agreement_curve_x_axis_is_linear_from_zero() -> None:
     """The x axis is linear, ticked every 10 units, and starts at 0 -- not the smallest
     plotted cutoff (10) -- so the curve's rise from the origin isn't cropped."""
     from tfbpshiny.modules.figures.plots import (
-        FIG6_TOP_N_DTICK,
         FIG6_TOP_N_X,
         agreement_curve_figure,
     )

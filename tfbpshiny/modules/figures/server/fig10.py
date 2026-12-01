@@ -26,7 +26,6 @@ from tfbpshiny.utils.figure import (
 from tfbpshiny.utils.inputs import read_input
 from tfbpshiny.utils.perf import perf
 
-
 #: File-name prefix of each comparison type's Venn: Figure 2A is the binding one; the
 #: perturbation Venn is not in the manuscript.
 _VENN_PREFIX = {"binding": "Fig2A", "perturbation": "Fig2"}

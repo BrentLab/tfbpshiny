@@ -81,17 +81,18 @@ BINDING_TOPN_CONFIGS: dict[str, dict[str, Any]] = {
         target_blacklist=(),
         binding_dedup_cte=HARBISON_DEDUP_CTE,
     ),
-    # Calling Cards (``callingcards*``) also ranks on ``log_poisson_pval`` (2026-11-30, was the linear
-    # ``poisson_pval``, which underflows to exactly 0 for a few hundred targets per config and tied them at the very
-    # top of a TF's list); this matches the dataset-agreement analysis.
-    #
-    # Promoter-enrichment datasets (``rossi*``, ``chec_m2025*`` without ``_peaks``) rank on
-    # ``log_poisson_pval`` ascending, i.e. by the Poisson p-value of the promoter's signal against the
-    # control, most significant first. This replaced the raw ``enrichment`` score (2026-11-30): ranked this
-    # way the promoter-enrichment arm is at least as predictive of perturbation response as the peak-
-    # calling arm, where ranking by enrichment made it look worse (see the Figure 3 analysis). The log
-    # column is computed in log space, so it stays finite and distinct where the linear ``poisson_pval``
-    # underflows to 0 (11% of ChEC-seq rows), which would otherwise create enormous ties at the top.
+    # Calling Cards (``callingcards*``) also ranks on ``log_poisson_pval`` (2026-11-30,
+    # was the linear ``poisson_pval``, which underflows to exactly 0 for a few hundred
+    # targets per config and tied them at the very top of a TF's list); this matches the
+    # dataset-agreement analysis.  Promoter-enrichment datasets (``rossi*``,
+    # ``chec_m2025*`` without ``_peaks``) rank on ``log_poisson_pval`` ascending, i.e.
+    # by the Poisson p-value of the promoter's signal against the control, most
+    # significant first. This replaced the raw ``enrichment`` score (2026-11-30): ranked
+    # this way the promoter-enrichment arm is at least as predictive of perturbation
+    # response as the peak- calling arm, where ranking by enrichment made it look worse
+    # (see the Figure 3 analysis). The log column is computed in log space, so it stays
+    # finite and distinct where the linear ``poisson_pval`` underflows to 0 (11% of
+    # ChEC-seq rows), which would otherwise create enormous ties at the top.
     "chec_m2025": dict(
         binding_sample_col="sample_id",
         rank_col="log_poisson_pval",
@@ -497,13 +498,13 @@ def perturbation_stage_sql(perturbation_view: str) -> tuple[str, dict[str, Any]]
     column emit ``NULL`` for it; stage C is told separately not to threshold on it, so a
     NULL can never be silently read as "passes".
 
-    **One row per (sample, regulator, target).** Kemmeren, Hackett and Hu/Reimand measure
-    some genes with several probes, so a target can appear twice in one sample. Left in,
-    such a gene counted twice toward ``n`` and ``n_responsive`` in stage C, and a list
-    could end up with more rows than genes. The row with the largest absolute effect is
-    kept (then the smallest p-value), the same rule ``topn_target_sets`` uses, so the
-    top-N counts and the Venn / overlap lists agree. Datasets with one row per target
-    (the degron RNA-seq) are unaffected.
+    **One row per (sample, regulator, target).** Kemmeren, Hackett and Hu/Reimand
+    measure some genes with several probes, so a target can appear twice in one sample.
+    Left in, such a gene counted twice toward ``n`` and ``n_responsive`` in stage C, and
+    a list could end up with more rows than genes. The row with the largest absolute
+    effect is kept (then the smallest p-value), the same rule ``topn_target_sets`` uses,
+    so the top-N counts and the Venn / overlap lists agree. Datasets with one row per
+    target (the degron RNA-seq) are unaffected.
 
     :param perturbation_view: Perturbation dataset name (DuckDB view name).
     :returns: ``(sql, params)`` producing ``perturbation_sample_id``,

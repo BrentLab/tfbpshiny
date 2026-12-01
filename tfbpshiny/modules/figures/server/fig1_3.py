@@ -31,7 +31,6 @@ from tfbpshiny.utils.figure import figure_html
 from tfbpshiny.utils.inputs import read_input
 from tfbpshiny.utils.perf import perf
 
-
 #: Manuscript panel letter of each perturbation dataset (the same left-to-right order
 #: in Figures 1B-D and 1E-G); used to name the downloaded files.
 _PANEL_B_D = dict(zip(PR_ORDER, "BCD"))
@@ -69,7 +68,7 @@ def register_fig1_3(
             return ui.span()
         data = shared.rank_response()
         with perf(session.id, "figures.workspace", "fig_rank_response"):
-            panels = []
+            panels: list[Any] = []
             for p in PR_ORDER:
                 df = data.get(p, pd.DataFrame())
                 if df.empty:
