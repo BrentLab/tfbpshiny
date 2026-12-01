@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 
 
 #: Stand-in for `dataset_labels()`. Every promoter variant shares its assay's
-#: base_label, which is what the colour maps are keyed on, so the Kang and 500 bp
+#: base_label, which is what the colour maps are keyed on, so the 700bp Truncated and 500 bp
 #: entries of one assay deliberately map to the same string.
 LABELS = {
     "harbison": "2004 ChIP-chip",
@@ -96,7 +96,7 @@ def _agreement_db():
         "CREATE TABLE promoter_sets (promoter_set_id VARCHAR, display_name VARCHAR)"
     )
     conn.execute(
-        "INSERT INTO promoter_sets VALUES ('kang','Kang'),('500bp','500 bp'),"
+        "INSERT INTO promoter_sets VALUES ('kang','700bp Truncated'),('500bp','500 bp'),"
         "('peaks','Peaks')"
     )
     conn.execute(
@@ -147,7 +147,7 @@ def test_variant_labels_are_distinguishable() -> None:
     `base_label` alone is shared by all variants of one assay, so a promoter-set
     comparison would legend as "ChIP-exo vs ChIP-exo". The 500bp promoter set is the
     one exception left unstated (every default selection uses it, so naming it on
-    every series would just be noise) -- Kang still must appear, or the two would
+    every series would just be noise) -- 700bp Truncated still must appear, or the two would
     collide.
 
     """
@@ -157,7 +157,7 @@ def test_variant_labels_are_distinguishable() -> None:
     assert len(labels) == len(set(labels)), labels
     assert "ChIP-exo" in labels
     assert "ChIP-exo peaks" in labels
-    assert "ChIP-exo Kang" in labels
+    assert "ChIP-exo 700bp Truncated" in labels
 
 
 def test_expectation_uses_observed_set_sizes() -> None:
@@ -200,7 +200,7 @@ def test_default_selection_is_500bp_figure_datasets() -> None:
     """
     The headline view compares assays on one promoter definition.
 
-    Using each assay's primary instead would have silently compared them on Kang.
+    Using each assay's primary instead would have silently compared them on 700bp Truncated.
 
     """
     from tfbpshiny.modules.figures.queries import AGREEMENT_DEFAULT_BINDING

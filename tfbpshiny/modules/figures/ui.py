@@ -31,6 +31,22 @@ _PRESET_HELP: dict[str, str] = {
     ),
 }
 
+#: Static Figure 3 panels served from ``www/fig3/``: (file stem, alt text).
+_FIG3_PANELS: tuple[tuple[str, str], ...] = (
+    (
+        "Fig3A_promoter_decision",
+        "Figure 3A: odds ratio of each promoter definition vs. 500 bp",
+    ),
+    (
+        "Fig3B_method_decision",
+        "Figure 3B: odds ratio of promoter enrichment vs. peak calling at 500 bp",
+    ),
+    (
+        "Fig3C_assay_decision",
+        "Figure 3C: odds ratio of ChEC-seq vs. ChIP-exo at 500 bp",
+    ),
+)
+
 assert FIGURES_DEFAULT_PRESET in PRESET_NAMES
 assert set(_PRESET_HELP) == set(PRESET_NAMES)
 
@@ -277,8 +293,8 @@ def figures_ui() -> ui.Tag:
                         " bp promoter-window variant (promoter enrichment for all"
                         " three assays), so series are named after the"
                         ' experimental method alone (e.g. "ChIP-exo"). A series only'
-                        " names its promoter set when it isn't 500bp -- picking Kang,"
-                        " Mindel or Intergenic below."
+                        " names its promoter set when it isn't 500bp -- picking 700bp Truncated,"
+                        " 700bp Extended or Intergenic below."
                     )
                 ),
                 ui.p(
@@ -367,13 +383,39 @@ def figures_ui() -> ui.Tag:
             ),
             ui.output_ui("fig_agreement_perturbation"),
             workspace_heading(
+                "Figure 3A-C: Odds ratios for the response rate by promoter"
+                " definition (A), binding method (B) and assay (C)."
+            ),
+            sidebar_text(
+                ui.p(
+                    "Static figure from the paper, not computed from the current"
+                    " selections. A compares each promoter definition with the 500"
+                    " bp window, B compares promoter enrichment with peak calling"
+                    " at 500 bp, and C compares ChEC-seq with ChIP-exo at 500 bp"
+                    " with promoter enrichment. Odds ratios are shown for top 10 to"
+                    " top 100 targets."
+                ),
+            ),
+            ui.div(
+                *[
+                    ui.tags.img(
+                        src=f"fig3/{name}.svg",
+                        alt=alt,
+                        style="width: 100%; max-width: 1260px; height: auto;"
+                        " display: block; margin-bottom: 1.5rem;",
+                    )
+                    for name, alt in _FIG3_PANELS
+                ],
+            ),
+            workspace_heading(
                 "Promoter definitions: distribution across TFs of the percentage of"
                 " top-N targets that respond."
             ),
             sidebar_text(
                 ui.p(
                     "Distribution across TFs of the top-N percent responsive, one"
-                    " box per promoter set (Kang, Mindel, 500bp, Intergenic),"
+                    " box per promoter set (700bp Truncated, 700bp Extended, 500bp,"
+                    " Intergenic),"
                     " scored by promoter enrichment, ranked by -log Poisson p-value."
                     " Faceted by binding"
                     " dataset (rows) and perturbation dataset (columns) -- the same"
@@ -393,42 +435,26 @@ def figures_ui() -> ui.Tag:
             ),
             ui.output_ui("fig_promoter_boxes"),
             workspace_heading(
-                "Promoter definitions: percentage of TFs that are DTO-significant."
+                "Peak calling vs. promoter enrichment: DTO significance."
             ),
             sidebar_text(
                 ui.p(
-                    "Same grid as the response-rate figure above, but each bar is the percent of that"
-                    " (binding, perturbation) pair's shared TFs whose bound and"
-                    " responsive target sets overlap more than chance (DTO"
-                    " empirical p < 0.01), one bar per promoter set. The label"
-                    " above each bar is that percentage's raw counts,"
+                    "The 500bp promoter set is used throughout and the two bars per"
+                    " cell are the binding method: promoter enrichment vs. peak"
+                    " calling. Each bar is the percent of that (binding,"
+                    " perturbation) pair's shared TFs whose bound and responsive"
+                    " target sets overlap more than chance (DTO empirical"
+                    " p < 0.01). The label above each bar gives the raw counts,"
                     " DTO-significant TFs over shared TFs."
                 ),
                 ui.p(
                     ui.tags.em(
                         "DTO is not sample-filtered, top-N or responsiveness-preset"
-                        " dependent -- it is a fixed, pre-computed empirical test,"
-                        " the same one Figures 1H-M use. Each bar's own"
-                        " TF population is whatever DTO actually tested for that"
-                        " specific (binding, perturbation) pair, which can differ"
-                        " slightly from the response-rate figure's."
+                        " dependent. It is a fixed, pre-computed empirical test,"
+                        " the same one Figures 1H-M use. Each bar's TF population"
+                        " is whatever DTO actually tested for that specific"
+                        " (binding, perturbation) pair."
                     )
-                ),
-            ),
-            ui.output_ui("fig_dto_significance_grid"),
-            workspace_heading(
-                "Peak calling vs. promoter enrichment: response rate and DTO"
-                " significance."
-            ),
-            sidebar_text(
-                ui.p(
-                    "The same two comparisons as the two figures above, but instead of"
-                    " varying the promoter set (with promoter enrichment"
-                    " throughout), the 500bp promoter set is used throughout and"
-                    " the two bars per cell are the binding method: promoter"
-                    " enrichment vs. peak calling. Top grid: top-N percent"
-                    " responsive. Bottom grid: percent of shared TFs that are"
-                    " DTO-significant, the same metric as the figure above."
                 ),
                 ui.p(
                     ui.tags.em(

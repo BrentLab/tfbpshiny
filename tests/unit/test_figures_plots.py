@@ -21,7 +21,7 @@ from tfbpshiny.modules.figures.queries import (  # noqa: E402
 )
 
 #: Stand-in for `dataset_labels()`. Every promoter variant shares its assay's
-#: base_label, which is what the colour maps are keyed on, so the Kang and 500 bp
+#: base_label, which is what the colour maps are keyed on, so the 700bp Truncated and 500 bp
 #: entries of one assay deliberately map to the same string.
 LABELS = {
     "harbison": "2004 ChIP-chip",
@@ -983,7 +983,7 @@ def test_box_grid_trace_count_and_shape() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
         y_title="Test metric",
     )
@@ -1010,12 +1010,12 @@ def test_box_grid_legend_appears_once_per_box_key_even_if_first_cell_lacks_one()
         ["kang", "mindel"],
         {"b1": "Binding 1"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
         y_title="Test metric",
     )
     shown = {t.name for t in fig.data if t.showlegend}
-    assert shown == {"Kang", "Mindel"}
+    assert shown == {"700bp Truncated", "700bp Extended"}
     assert sum(1 for t in fig.data if t.showlegend) == 2
 
 
@@ -1029,7 +1029,7 @@ def test_box_grid_row_and_column_titles_match_labels() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
         y_title="Test metric",
     )
@@ -1047,7 +1047,7 @@ def test_box_grid_y_range_applied_when_given() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
         y_title="Test metric",
         y_range=(0.0, 100.0),
@@ -1090,7 +1090,7 @@ def test_bar_grid_trace_count_and_shape() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     # (b1,p1): 2 bars, (b1,p2): 1 bar, (b2,p1)/(b2,p2): 0 bars.
@@ -1131,11 +1131,11 @@ def test_bar_grid_legend_appears_once_per_box_key_even_if_first_cell_lacks_one()
         ["kang", "mindel"],
         {"b1": "Binding 1"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     shown = {t.name for t in fig.data if t.showlegend}
-    assert shown == {"Kang", "Mindel"}
+    assert shown == {"700bp Truncated", "700bp Extended"}
     assert sum(1 for t in fig.data if t.showlegend) == 2
 
 
@@ -1149,7 +1149,7 @@ def test_bar_grid_row_and_column_titles_match_labels() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     texts = {a.text for a in fig.layout.annotations}
@@ -1169,7 +1169,7 @@ def test_bar_grid_axis_stays_pinned_to_0_100() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     assert tuple(fig.layout.yaxis.range) == FIG4B_FRACTION_Y
@@ -1185,11 +1185,11 @@ def test_bar_grid_text_labels_are_significant_over_shared_counts() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     labels = {(t.x[0], t.text[0]) for t in fig.data}
-    assert labels == {("Kang", "5/10"), ("Mindel", "3/10"), ("Kang", "2/8")}
+    assert labels == {("700bp Truncated", "5/10"), ("700bp Extended", "3/10"), ("700bp Truncated", "2/8")}
 
 
 def test_bar_grid_skips_missing_pair() -> None:
@@ -1216,7 +1216,7 @@ def test_bar_grid_skips_missing_pair() -> None:
         ["kang", "mindel"],
         {"b1": "Binding 1", "b2": "Binding 2"},
         {"p1": "P1", "p2": "P2"},
-        {"kang": "Kang", "mindel": "Mindel"},
+        {"kang": "700bp Truncated", "mindel": "700bp Extended"},
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     assert len(fig.data) == 1

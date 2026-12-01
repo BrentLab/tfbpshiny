@@ -22,7 +22,6 @@ from tfbpshiny.modules.figures.plots import DTO_VENN_LAYOUT_DEFAULT
 from tfbpshiny.modules.figures.queries import (
     BINDING_ORDER,
     DTO_BINDING_ORDER,
-    METHOD_COMPARISON_BINDING,
     PR_ORDER,
     fetch_rank_response,
     regulator_intersection,
@@ -52,7 +51,6 @@ class Shared:
     tf_sets: Callable[[], dict[str, list[str]]]
     featured_tfs: Callable[[], list[str]]
     fig7_tf_sets: Callable[[], dict[str, list[str]]]
-    fig9_tf_sets: Callable[[], dict[str, list[str]]]
     rank_response: Callable[[], dict[str, pd.DataFrame]]
     read_scoring: Callable[[], str]
     read_top_n: Callable[[], int]
@@ -93,7 +91,7 @@ def register_shared(input: Any, session: Any, ctx: FiguresContext) -> Shared:
     def _fig7_tf_sets() -> dict[str, list[str]]:
         """
         Regulators in (Calling Cards, Rossi, ChEC-seq) ∩ each perturbation dataset, for
-        figures 7 and 9's top-N response-rate grids.
+        figure 7's top-N response-rate grid.
 
         Deliberately not ``_tf_sets()``: that one intersects over ``BINDING_ORDER``,
         which includes Harbison -- Harbison has no promoter-set variants at all, so
@@ -104,20 +102,6 @@ def register_shared(input: Any, session: Any, ctx: FiguresContext) -> Shared:
         """
         return {
             p: regulator_intersection(conn, list(DTO_BINDING_ORDER) + [p])
-            for p in PR_ORDER
-        }
-
-    @reactive.calc
-    def _fig9_tf_sets() -> dict[str, list[str]]:
-        """
-        Regulators in (Rossi, ChEC-seq) ∩ each perturbation dataset, for figure 9's top
-        grid -- the two binding primaries with a peak-calling arm.
-
-        :trigger: none -- depends only on the database.
-
-        """
-        return {
-            p: regulator_intersection(conn, list(METHOD_COMPARISON_BINDING) + [p])
             for p in PR_ORDER
         }
 
@@ -224,7 +208,6 @@ def register_shared(input: Any, session: Any, ctx: FiguresContext) -> Shared:
         tf_sets=_tf_sets,
         featured_tfs=_featured_tfs,
         fig7_tf_sets=_fig7_tf_sets,
-        fig9_tf_sets=_fig9_tf_sets,
         rank_response=_rank_response,
         read_scoring=_read_scoring,
         read_top_n=_read_top_n,

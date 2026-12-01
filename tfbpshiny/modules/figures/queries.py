@@ -78,7 +78,7 @@ AGREEMENT_DEFAULT_BINDING: tuple[str, ...] = FIGURE_MODULE_DEFAULT_BINDING_DATAS
 #: variants, so the default is simply the three headline datasets.
 AGREEMENT_DEFAULT_PERTURBATION: tuple[str, ...] = PR_ORDER
 
-#: Compact per-dataset label for figure 6, e.g. "2021 ChIP-exo Kang peaks".
+#: Compact per-dataset label for figure 6, e.g. "2021 ChIP-exo 700bp Truncated peaks".
 #:
 #: ``base_label`` alone is ambiguous once variants are selectable -- every Rossi
 #: variant shares "2021 ChIP-exo", so a promoter-set comparison would read
@@ -87,7 +87,7 @@ AGREEMENT_DEFAULT_PERTURBATION: tuple[str, ...] = PR_ORDER
 #: promoter set, which every default selection uses: naming it on every single series
 #: would just be noise for the common case, so it's the one promoter set left
 #: unstated (documented in the figure's description instead). A non-default promoter
-#: set (Kang, Mindel, Intergenic) still needs to appear, or two variants of the same
+#: set (700bp Truncated, 700bp Extended, Intergenic) still needs to appear, or two variants of the same
 #: assay would render as identical, indistinguishable legend entries.
 _AGREEMENT_LABEL_SQL = """
         r.base_label

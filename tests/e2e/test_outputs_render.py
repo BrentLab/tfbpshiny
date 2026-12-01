@@ -86,7 +86,6 @@ PAGES: dict[str, tuple[str, tuple[str, ...]]] = {
             "fig_agreement_binding",
             "fig_agreement_perturbation",
             "fig_promoter_boxes",
-            "fig_dto_significance_grid",
             "fig_method_boxes",
             "fig_shared_targets_binding",
             "fig_shared_targets_perturbation",

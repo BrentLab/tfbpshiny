@@ -114,16 +114,16 @@ class Vocab:
 #: hold their descriptions; ``peaks`` and ``array`` are not windows and say so here.
 PROMOTER_SETS: dict[str, Vocab] = {
     "kang": Vocab(
-        "Kang",
+        "700bp Truncated",
         color="#377EB8",
         reference="https://doi.org/10.1101/gr.259655.119",
-        region_set="Kang",
+        region_set="700bp Truncated",
     ),
     "mindel": Vocab(
-        "Mindel",
+        "700bp Extended",
         color="#4DAF4A",
         reference="https://doi.org/10.1101/2025.10.12.681120",
-        region_set="Mindel",
+        region_set="700bp Extended",
     ),
     "500bp": Vocab("500bp", color="#984EA3", region_set="start_codon_500bp"),
     "intergenic": Vocab("Intergenic", color="#FF7F00", region_set="intergenic"),

@@ -20,9 +20,6 @@ from shiny import reactive, render, ui
 
 from tfbpshiny.components import empty_state
 from tfbpshiny.datasets import PROMOTER_ENRICHMENT_500BP, figure_method
-from tfbpshiny.materialize.comparison.method_promoter_model import (
-    pair_methods_on_regulators,
-)
 from tfbpshiny.modules.figures.plots import (
     FIG7_RESPONSE_Y,
     binding_perturbation_bar_grid,
@@ -33,7 +30,6 @@ from tfbpshiny.modules.figures.queries import (
     METHOD_LEVELS,
     PR_ORDER,
     PROMOTER_SET_LEVELS,
-    fetch_dto_significance,
     fetch_dto_significance_for_universe,
     fetch_topn_percent_responsive,
     regulator_intersection,
@@ -142,89 +138,6 @@ def register_fig7_9(
             key: pd.concat(parts, ignore_index=True) for key, parts in out_parts.items()
         }
 
-    def _fig9_topn_box_panels(
-        variant_cell: dict[str, tuple[str, str]],
-        tf_sets: dict[str, list[str]],
-    ) -> Panels:
-        """
-        Figure 9 top grid's per-box data: like :func:`_topn_box_panels`, but keeps a
-        regulator only where promoter enrichment AND peak calling both have a row (see
-        :func:`~tfbpshiny.materialize.comparison.method_promoter_model.
-
-        pair_methods_on_regulators`), so the two boxes describe the same TFs. A TF with
-        no usable peak-calling list is dropped from both boxes, not scored as zero.
-        ``variant_cell``'s box_key is the method id here (:data:`METHOD_LEVELS`), which
-        doubles as the pairing's method column.
-
-        """
-        filters = ctx.dataset_filters()
-        preset = shared.read_scoring()
-        top_n = shared.read_top_n()
-        variants = list(variant_cell)
-        if not variants:
-            return {}
-        out_parts: dict[tuple[str, str], list[pd.DataFrame]] = defaultdict(list)
-        for p_db in PR_ORDER:
-            regs = tf_sets.get(p_db, [])
-            if not regs:
-                continue
-            df = fetch_topn_percent_responsive(
-                conn, variants, p_db, regs, top_n, filters, preset
-            )
-            if df.empty:
-                continue
-            df = df.copy()
-            df["binding_primary"] = df["binding_db"].map(lambda b: variant_cell[b][0])
-            df["method"] = df["binding_db"].map(lambda b: variant_cell[b][1])
-            df = pair_methods_on_regulators(df, group_cols=["binding_primary"])
-            for b_primary, sub in df.groupby("binding_primary"):
-                out_parts[(b_primary, p_db)].append(
-                    pd.DataFrame(
-                        {
-                            "box_key": sub["method"].to_numpy(),
-                            "value": sub["percent_responsive"].to_numpy(),
-                        }
-                    )
-                )
-        return {
-            key: pd.concat(parts, ignore_index=True) for key, parts in out_parts.items()
-        }
-
-    def _dto_bar_panels(variant_cell: dict[str, tuple[str, str]]) -> Panels:
-        """
-        DTO significance fraction per regulator population, reshaped the same way as
-        :func:`_topn_box_panels`.
-
-        One ``fetch_dto_significance`` call per (variant,
-        perturbation dataset) pair -- reusing figure 4's own query function, called
-        per-variant instead of over the fixed :data:`DTO_BINDING_ORDER` list.
-
-        """
-        if not ctx.schema_current:
-            return {}
-        out_parts: dict[tuple[str, str], list[pd.DataFrame]] = defaultdict(list)
-        for variant, (b_primary, box_key) in variant_cell.items():
-            for p_db in PR_ORDER:
-                df = fetch_dto_significance(conn, [variant], [p_db])
-                if df.empty:
-                    continue
-                row = df.iloc[0]
-                out_parts[(b_primary, p_db)].append(
-                    pd.DataFrame(
-                        {
-                            "box_key": [box_key],
-                            "n_significant": [int(row["n_significant"])],
-                            "n_shared": [int(row["n_shared"])],
-                            "fraction_significant": [
-                                float(row["fraction_significant"])
-                            ],
-                        }
-                    )
-                )
-        return {
-            key: pd.concat(parts, ignore_index=True) for key, parts in out_parts.items()
-        }
-
     def _fig9_dto_bar_panels(variant_cell: dict[str, tuple[str, str]]) -> Panels:
         """
         Figure 9 bottom grid's per-bar data: like :func:`_dto_bar_panels`, but shares
@@ -296,32 +209,6 @@ def register_fig7_9(
             return _topn_box_panels(variant_cell, shared.fig7_tf_sets())
 
     @reactive.calc
-    def _fig8_panels() -> Panels:
-        """
-        Figure 8's data: % of shared TFs that are DTO-significant, one bar per promoter
-        set.
-
-        :trigger: none beyond the database.
-
-        """
-        with perf(session.id, "figures.workspace", "_fig8_panels", kind="data"):
-            variant_cell = _fig78_variant_cells()
-            return _dto_bar_panels(variant_cell)
-
-    @reactive.calc
-    def _fig9_top_panels() -> Panels:
-        """
-        Figure 9's top grid: top-N percent responsive, one box per method, at 500bp.
-
-        :trigger: ``dataset_filters`` / ``input.scoring`` / ``input.box_top_n``.
-
-        """
-        with perf(session.id, "figures.workspace", "_fig9_top_panels", kind="data"):
-            combos = [("500bp", m, m) for m in METHOD_LEVELS]
-            variant_cell = _resolve_variant_cells(METHOD_COMPARISON_BINDING, combos)
-            return _fig9_topn_box_panels(variant_cell, shared.fig9_tf_sets())
-
-    @reactive.calc
     def _fig9_bottom_panels() -> Panels:
         """
         Figure 9's bottom grid: % of shared TFs that are DTO-significant, one bar per
@@ -363,85 +250,34 @@ def register_fig7_9(
             return ui.div(figure_html(fig, filename="promoter_definitions_response_rate"))
 
     @render.ui
-    def fig_dto_significance_grid() -> ui.Tag:
+    def fig_method_boxes() -> ui.Tag:
         """
-        Figure 8: % of shared TFs that are DTO-significant, one bar per promoter set,
-        same grid as figure 7.
+        Peak calling vs. promoter enrichment at the 500bp promoter set: % of shared TFs
+        that are DTO-significant, one bar per method, faceted by binding dataset (rows)
+        and perturbation dataset (columns). Restricted to Rossi and ChEC-seq (Calling
+        Cards has no peak-calling arm).
 
-        :trigger: ``_fig8_panels``.
+        :trigger: ``_fig9_bottom_panels``.
 
         """
-        if not ctx.schema_current:
-            return shared.dto_missing()
-        with perf(session.id, "figures.workspace", "fig_dto_significance_grid"):
-            panels = _fig8_panels()
+        with perf(session.id, "figures.workspace", "fig_method_boxes"):
+            if not ctx.schema_current:
+                return shared.dto_missing()
+            panels = _fig9_bottom_panels()
             if not panels:
                 return empty_state(ui.p("No DTO results."))
             fig = binding_perturbation_bar_grid(
                 panels,
-                list(PROMOTER_ENRICHMENT_500BP),
+                list(METHOD_COMPARISON_BINDING),
                 list(PR_ORDER),
-                list(PROMOTER_SET_LEVELS),
+                list(METHOD_LEVELS),
                 ctx.labels,
                 ctx.labels,
-                ctx.promoter_set_labels,
-                ctx.promoter_set_colors,
+                ctx.method_labels,
+                ctx.method_colors,
                 y_title="% of shared TFs (DTO p < 0.01)",
             )
-            return ui.div(figure_html(fig, filename="promoter_definitions_dto"))
-
-    @render.ui
-    def fig_method_boxes() -> ui.Tag:
-        """
-        Figure 9: peak calling vs. promoter enrichment at the 500bp promoter set,
-        same grid shape as figures 7/8 but restricted to Rossi and ChEC-seq (Calling
-        Cards has no peak-calling arm). Top grid: top-N percent responsive. Bottom
-        grid: % of shared TFs that are DTO-significant, the same metric as figure 8.
-
-        :trigger: ``_fig9_top_panels`` / ``_fig9_bottom_panels``.
-
-        """
-        with perf(session.id, "figures.workspace", "fig_method_boxes"):
-            blocks: list[ui.Tag] = []
-
-            top_panels = _fig9_top_panels()
-            if top_panels:
-                top_fig = binding_perturbation_box_grid(
-                    top_panels,
-                    list(METHOD_COMPARISON_BINDING),
-                    list(PR_ORDER),
-                    list(METHOD_LEVELS),
-                    ctx.labels,
-                    ctx.labels,
-                    ctx.method_labels,
-                    ctx.method_colors,
-                    y_title=f"% responsive in top {shared.read_top_n()}",
-                    y_range=FIG7_RESPONSE_Y,
-                )
-                blocks.append(figure_html(top_fig, filename="peak_vs_enrichment_response_rate"))
-            else:
-                blocks.append(empty_state(ui.p("No data for these datasets.")))
-
-            if not ctx.schema_current:
-                blocks.append(shared.dto_missing())
-            else:
-                bottom_panels = _fig9_bottom_panels()
-                if bottom_panels:
-                    bottom_fig = binding_perturbation_bar_grid(
-                        bottom_panels,
-                        list(METHOD_COMPARISON_BINDING),
-                        list(PR_ORDER),
-                        list(METHOD_LEVELS),
-                        ctx.labels,
-                        ctx.labels,
-                        ctx.method_labels,
-                        ctx.method_colors,
-                        y_title="% of shared TFs (DTO p < 0.01)",
-                    )
-                    blocks.append(figure_html(bottom_fig, filename="peak_vs_enrichment_dto"))
-                else:
-                    blocks.append(empty_state(ui.p("No DTO results.")))
-            return ui.div(*blocks)
+            return ui.div(figure_html(fig, filename="peak_vs_enrichment_dto"))
 
 
 __all__ = ["register_fig7_9"]

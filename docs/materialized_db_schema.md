@@ -46,8 +46,8 @@ CREATE TABLE promoter_sets (
 
 | promoter_set_id | display_name | description |
 |---|---|---|
-| `kang` | Kang | 700 bp upstream of each start codon, truncated if there exists a feature within 700 bp of the ORF |
-| `mindel` | Mindel | Start codon to at least 700 bp upstream of the TSS (Park 2014, Pelechano 2013, Policastro 2020); the start codon when no TSS is defined |
+| `kang` | 700bp Truncated | 700 bp upstream of each start codon, truncated if there exists a feature within 700 bp of the ORF |
+| `mindel` | 700bp Extended | Start codon to at least 700 bp upstream of the TSS (Park 2014, Pelechano 2013, Policastro 2020); the start codon when no TSS is defined |
 | `500bp` | 500bp | Exactly 500bp upstream of the start codon, with no truncation or extension |
 | `intergenic` | Intergenic | The intergenic region upstream of the 5′ end of a feature; 1,410 of 6,040 features are divergently transcribed |
 | `peaks` | Peaks | Regions as called by the original authors' peak-calling pipeline; not a fixed promoter window |
@@ -118,7 +118,7 @@ CREATE TABLE dataset_registry (
     hf_config            VARCHAR  NOT NULL,
     data_type            VARCHAR  NOT NULL,     -- 'binding' | 'perturbation'
     assay                VARCHAR,               -- e.g. 'CallingCards', 'ChIPexo', 'RNA-seq'
-    display_name         VARCHAR,               -- full label, e.g. '2026 Calling Cards (Mindel)'
+    display_name         VARCHAR,               -- full label, e.g. '2026 Calling Cards (700bp Extended)'
     base_label           VARCHAR,               -- label without the variant suffix
     is_primary           BOOLEAN  NOT NULL,     -- TRUE: listed on the Dataset selection page
     is_active_default    BOOLEAN  NOT NULL,     -- TRUE: switched on at startup
@@ -163,24 +163,24 @@ Dataset selection page shows it as the tooltip of each dataset's name.
 | `hughes_overexpression` | perturbation | 2006 Overexpression (Hughes) | 2006 Overexpression | TRUE | FALSE | NULL | NULL | NULL |
 | `kemmeren` | perturbation | 2014 TFKO (Kemmeren) | 2014 TFKO | TRUE | TRUE | NULL | NULL | NULL |
 | `callingcards_intergenic` | binding | 2026 Calling Cards (Intergenic) | 2026 Calling Cards | FALSE | FALSE | callingcards_500bp | intergenic | promoter_enrichment |
-| `callingcards_kang` | binding | 2026 Calling Cards (Kang) | 2026 Calling Cards | FALSE | FALSE | callingcards_500bp | kang | promoter_enrichment |
-| `callingcards_mindel` | binding | 2026 Calling Cards (Mindel) | 2026 Calling Cards | FALSE | FALSE | callingcards_500bp | mindel | promoter_enrichment |
-| `chec_m2025` | binding | 2025 ChEC-seq (Mahendrawada, Kang) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | kang | promoter_enrichment |
+| `callingcards_kang` | binding | 2026 Calling Cards (700bp Truncated) | 2026 Calling Cards | FALSE | FALSE | callingcards_500bp | kang | promoter_enrichment |
+| `callingcards_mindel` | binding | 2026 Calling Cards (700bp Extended) | 2026 Calling Cards | FALSE | FALSE | callingcards_500bp | mindel | promoter_enrichment |
+| `chec_m2025` | binding | 2025 ChEC-seq (Mahendrawada, 700bp Truncated) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | kang | promoter_enrichment |
 | `chec_m2025_intergenic` | binding | 2025 ChEC-seq (Mahendrawada, Intergenic) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | intergenic | promoter_enrichment |
-| `chec_m2025_mindel` | binding | 2025 ChEC-seq (Mahendrawada, Mindel) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | mindel | promoter_enrichment |
+| `chec_m2025_mindel` | binding | 2025 ChEC-seq (Mahendrawada, 700bp Extended) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | mindel | promoter_enrichment |
 | `chec_m2025_peaks` | binding | 2025 ChEC-seq Peaks (Mahendrawada) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | peaks | peak_calling |
 | `chec_m2025_peaks_500bp` | binding | 2025 ChEC-seq Peaks (HOMER, 500bp) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | 500bp | peak_calling |
 | `chec_m2025_peaks_intergenic` | binding | 2025 ChEC-seq Peaks (HOMER, Intergenic) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | intergenic | peak_calling |
-| `chec_m2025_peaks_kang` | binding | 2025 ChEC-seq Peaks (HOMER, Kang) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | kang | peak_calling |
-| `chec_m2025_peaks_mindel` | binding | 2025 ChEC-seq Peaks (HOMER, Mindel) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | mindel | peak_calling |
-| `rossi` | binding | 2021 ChIP-exo (Rossi, Kang) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | kang | promoter_enrichment |
+| `chec_m2025_peaks_kang` | binding | 2025 ChEC-seq Peaks (HOMER, 700bp Truncated) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | kang | peak_calling |
+| `chec_m2025_peaks_mindel` | binding | 2025 ChEC-seq Peaks (HOMER, 700bp Extended) | 2025 ChEC-seq | FALSE | FALSE | chec_m2025_500bp | mindel | peak_calling |
+| `rossi` | binding | 2021 ChIP-exo (Rossi, 700bp Truncated) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | kang | promoter_enrichment |
 | `rossi_intergenic` | binding | 2021 ChIP-exo (Rossi, Intergenic) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | intergenic | promoter_enrichment |
-| `rossi_mindel` | binding | 2021 ChIP-exo (Rossi, Mindel) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | mindel | promoter_enrichment |
+| `rossi_mindel` | binding | 2021 ChIP-exo (Rossi, 700bp Extended) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | mindel | promoter_enrichment |
 | `rossi_peaks` | binding | 2021 ChIP-exo Peaks | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | peaks | peak_calling |
 | `rossi_peaks_500bp` | binding | 2021 ChIP-exo Peaks (MACS, 500bp) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | 500bp | peak_calling |
 | `rossi_peaks_intergenic` | binding | 2021 ChIP-exo Peaks (MACS, Intergenic) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | intergenic | peak_calling |
-| `rossi_peaks_kang` | binding | 2021 ChIP-exo Peaks (MACS, Kang) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | kang | peak_calling |
-| `rossi_peaks_mindel` | binding | 2021 ChIP-exo Peaks (MACS, Mindel) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | mindel | peak_calling |
+| `rossi_peaks_kang` | binding | 2021 ChIP-exo Peaks (MACS, 700bp Truncated) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | kang | peak_calling |
+| `rossi_peaks_mindel` | binding | 2021 ChIP-exo Peaks (MACS, 700bp Extended) | 2021 ChIP-exo | FALSE | FALSE | rossi_500bp | mindel | peak_calling |
 
 ### `comparative_dataset_registry`
 

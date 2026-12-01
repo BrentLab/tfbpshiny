@@ -50,11 +50,11 @@ class BindingIndex:
 
     """
 
-    #: db_name -> full display name, e.g. "2021 ChIP-exo (Rossi, Mindel)".
+    #: db_name -> full display name, e.g. "2021 ChIP-exo (Rossi, 700bp Extended)".
     label: dict[str, str]
     #: db_name -> base label shared by all variants, e.g. "2021 ChIP-exo".
     base_label: dict[str, str]
-    #: db_name -> promoter set display label, e.g. "Mindel".
+    #: db_name -> promoter set display label, e.g. "700bp Extended".
     promoter_set: dict[str, str]
     #: db_name -> raw promoter_set_id, e.g. "mindel".
     promoter_set_id: dict[str, str]

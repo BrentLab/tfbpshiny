@@ -14,7 +14,7 @@ from tfbpshiny.modules.figures.plots import (  # noqa: E402
 )
 
 #: Stand-in for `dataset_labels()`. Every promoter variant shares its assay's
-#: base_label, which is what the colour maps are keyed on, so the Kang and 500 bp
+#: base_label, which is what the colour maps are keyed on, so the 700bp Truncated and 500 bp
 #: entries of one assay deliberately map to the same string.
 LABELS = {
     "harbison": "2004 ChIP-chip",

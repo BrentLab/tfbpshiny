@@ -2,11 +2,11 @@ repositories:
   BrentLab/yeast_genome_resources:
     genome_resources:
       region_sets:
-        Kang:
+        700bp Truncated:
           description: >-
             700 bp upstream of each start codon, truncated if there exists a feature
             within 700 bp of the ORF.
-        Mindel:
+        700bp Extended:
           description: >-
             Promoter regions defined from the start codon to at least 700 bp upstream
             of the TSS defined by Park et al., 2014; Pelechano et al., 2013;
@@ -41,26 +41,26 @@ repositories:
     dataset:
       annotated_feature_reprocess_yiming_analysis:
         tags:
-          display_name: "2026 Calling Cards (Kang)"
+          display_name: "2026 Calling Cards (700bp Truncated)"
           promoter_set: "kang"
         db_name: callingcards_kang
         description: >-
           Data generated with calling cards, a method that inserts transposons
           near TF binding sites, from cells growing on synthetic complete media
           at room temperature with galactose as the sole carbon source. re-quantified
-          over the Kang et al promoters
+          over the 700bp Truncated promoters
         sample_id:
           field: gm_id
       annotated_feature_reprocess_mindel_analysis:
         tags:
-          display_name: "2026 Calling Cards (Mindel)"
+          display_name: "2026 Calling Cards (700bp Extended)"
           promoter_set: "mindel"
         db_name: callingcards_mindel
         description: >-
           Data generated with calling cards, a method that inserts transposons
           near TF binding sites, from cells growing on synthetic complete media
           at room temperature with galactose as the sole carbon source. Quantified
-          over the Mindel promoters.
+          over the 700bp Extended promoters.
         sample_id:
           field: gm_id
       annotated_feature_reprocess_start_codon_500bp_analysis:
@@ -135,7 +135,7 @@ repositories:
     dataset:
       rossi_2021_af_combined:
         tags:
-          display_name: "2021 ChIP-exo (Rossi, Kang)"
+          display_name: "2021 ChIP-exo (Rossi, 700bp Truncated)"
           promoter_set: "kang"
           binding_method: "promoter_enrichment"
         description: >-
@@ -151,12 +151,12 @@ repositories:
           field: regulator_symbol
       rossi_2021_af_combined_mindel:
         tags:
-          display_name: "2021 ChIP-exo (Rossi, Mindel)"
+          display_name: "2021 ChIP-exo (Rossi, 700bp Extended)"
           promoter_set: "mindel"
           binding_method: "promoter_enrichment"
         description: >-
-          ChIP-exo data called against the Mindel promoter annotations.
-          Same underlying data as rossi, re-quantified against Mindel
+          ChIP-exo data called against the 700bp Extended promoter annotations.
+          Same underlying data as rossi, re-quantified against 700bp Extended
           promoter boundaries.
         db_name: rossi_mindel
         sample_id:
@@ -218,12 +218,12 @@ repositories:
           field: regulator_symbol
       macs_kang:
         tags:
-          display_name: "2021 ChIP-exo Peaks (MACS, Kang)"
+          display_name: "2021 ChIP-exo Peaks (MACS, 700bp Truncated)"
           promoter_set: "kang"
           binding_method: "peak_calling"
         description: >-
           ChIP-exo peaks called with MACS (see scripts/rossi_peak_analysis.R),
-          then intersected with the Kang promoter set (700 bp upstream of the
+          then intersected with the 700bp Truncated promoter set (700 bp upstream of the
           start codon, truncated by upstream features). Targets are scored by
           the nearest, median, and max -log10(q) of the peaks in the promoter.
         db_name: rossi_peaks_kang
@@ -235,12 +235,12 @@ repositories:
           field: regulator_symbol
       macs_mindel:
         tags:
-          display_name: "2021 ChIP-exo Peaks (MACS, Mindel)"
+          display_name: "2021 ChIP-exo Peaks (MACS, 700bp Extended)"
           promoter_set: "mindel"
           binding_method: "peak_calling"
         description: >-
           ChIP-exo peaks called with MACS (see scripts/rossi_peak_analysis.R),
-          then intersected with the Mindel promoter set. Targets are scored by
+          then intersected with the 700bp Extended promoter set. Targets are scored by
           the nearest, median, and max -log10(q) of the peaks in the promoter.
         db_name: rossi_peaks_mindel
         sample_id:
@@ -321,7 +321,7 @@ repositories:
           assay: "ChEC-seq"
           base_label: "2025 ChEC-seq"
           primary: "chec_m2025_500bp"
-          display_name: "2025 ChEC-seq (Mahendrawada, Kang)"
+          display_name: "2025 ChEC-seq (Mahendrawada, 700bp Truncated)"
           promoter_set: "kang"
           binding_method: "promoter_enrichment"
         db_name: chec_m2025
@@ -345,12 +345,12 @@ repositories:
           assay: "ChEC-seq"
           base_label: "2025 ChEC-seq"
           primary: "chec_m2025_500bp"
-          display_name: "2025 ChEC-seq (Mahendrawada, Mindel)"
+          display_name: "2025 ChEC-seq (Mahendrawada, 700bp Extended)"
           promoter_set: "mindel"
           binding_method: "promoter_enrichment"
         description: >-
-          ChEC-seq data called against the Mindel promoter annotations.
-          Same underlying data as chec_m2025, re-quantified against Mindel
+          ChEC-seq data called against the 700bp Extended promoter annotations.
+          Same underlying data as chec_m2025, re-quantified against 700bp Extended
           promoter boundaries.
         db_name: chec_m2025_mindel
         sample_id:
@@ -450,13 +450,13 @@ repositories:
           assay: "ChEC-seq"
           base_label: "2025 ChEC-seq"
           primary: "chec_m2025_500bp"
-          display_name: "2025 ChEC-seq Peaks (HOMER, Kang)"
+          display_name: "2025 ChEC-seq Peaks (HOMER, 700bp Truncated)"
           promoter_set: "kang"
           binding_method: "peak_calling"
         description: >-
           ChEC-seq peaks called with HOMER, replicating the peak-calling method
           used in the reference publication (see
-          scripts/mahendrawada_peak_analysis.R), then intersected with the Kang
+          scripts/mahendrawada_peak_analysis.R), then intersected with the 700bp Truncated
           promoter set (700 bp upstream of the start codon, truncated by
           upstream features). A peak is retained when it appears in at least two
           replicates. Targets are scored by the nearest, median, and max peak
@@ -478,14 +478,14 @@ repositories:
           assay: "ChEC-seq"
           base_label: "2025 ChEC-seq"
           primary: "chec_m2025_500bp"
-          display_name: "2025 ChEC-seq Peaks (HOMER, Mindel)"
+          display_name: "2025 ChEC-seq Peaks (HOMER, 700bp Extended)"
           promoter_set: "mindel"
           binding_method: "peak_calling"
         description: >-
           ChEC-seq peaks called with HOMER, replicating the peak-calling method
           used in the reference publication (see
           scripts/mahendrawada_peak_analysis.R), then intersected with the
-          Mindel promoter set. A peak is retained when it appears in at least
+          700bp Extended promoter set. A peak is retained when it appears in at least
           two replicates. Targets are scored by the nearest, median, and max
           peak score in the promoter.
         db_name: chec_m2025_peaks_mindel

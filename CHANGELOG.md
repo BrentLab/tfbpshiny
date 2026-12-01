@@ -11,6 +11,17 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- The Kang and Mindel promoter sets are now shown as "700bp Truncated" and "700bp
+  Extended" in dataset names, promoter-set labels, plots, descriptions and the docs.
+  Internal ids (`kang`, `mindel`, `callingcards_kang`, ...) and the HuggingFace config
+  names are unchanged. Existing materialized databases keep the old labels until rebuilt.
+
+- The Figures tab shows a static Figure 3A-C (odds ratios by promoter definition, binding
+  method and assay) below the Figure 2 panels. The "Promoter definitions: percentage of
+  TFs that are DTO-significant" section is removed, and the last section now shows only
+  the DTO-significance grid for peak calling vs. promoter enrichment, not the response-rate
+  grid.
+
 - URA3 (`YEL021W`) is no longer in the Calling Cards target blacklist. It is not an outlier
   (in no TF's top 25 targets), so the blacklist is now the four loci of the project's
   `blacklist.csv`. Existing materialized databases still exclude it until rebuilt.

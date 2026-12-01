@@ -23,8 +23,8 @@ def _registry_conn() -> duckdb.DuckDBPyConnection:
 def test_promoter_set_labels_read_the_registry_display_names() -> None:
     labels = promoter_set_labels(_registry_conn())
     assert labels["500bp"] == "500bp"
-    assert labels["kang"] == "Kang"
-    assert labels["mindel"] == "Mindel"
+    assert labels["kang"] == "700bp Truncated"
+    assert labels["mindel"] == "700bp Extended"
     assert labels["intergenic"] == "Intergenic"
     # The registry also names the two non-window promoter sets; readers that only
     # want the comparable levels index with PROMOTER_SET_LEVELS.

@@ -29,7 +29,7 @@ The workspace has four tabs:
 
 - **Compare Datasets**: a binding-by-perturbation matrix of the metric, on a white
   (0%) to green (100%) scale. Its controls choose the **Binding Method** (Promoter
-  Enrichment or Peaks) and the **Promoter Set** (default Kang). Clicking a row header
+  Enrichment or Peaks) and the **Promoter Set** (default 700bp Truncated). Clicking a row header
   shows the distribution across regulators for that binding dataset against every
   perturbation dataset, and a column header the reverse (Top-N only; DTO gives one value
   per pair).

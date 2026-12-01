@@ -780,7 +780,7 @@ def test_recovers_a_known_method_effect_despite_regulator_heterogeneity() -> Non
 
 
 def test_recovers_a_known_promoter_set_effect() -> None:
-    """Plant +8 and +4 points for the 500 bp and Kang windows; the reference is
+    """Plant +8 and +4 points for the 500 bp and 700bp Truncated windows; the reference is
     intergenic, so those are the contrasts the model should report."""
     panel = _synthetic_panel(
         n_regulators=60, seed=2, promoter_set_effect={"500bp": 0.08, "kang": 0.04}
