@@ -26,7 +26,6 @@ from tfbpshiny.utils.figure import (
 from tfbpshiny.utils.inputs import read_input
 from tfbpshiny.utils.perf import perf
 
-
 #: File-name prefix of each comparison type's Venn: Figure 2A is the binding one; the
 #: perturbation Venn is not in the manuscript.
 _VENN_PREFIX = {"binding": "Fig2A", "perturbation": "Fig2"}
@@ -90,9 +89,7 @@ def register_fig10(
         filters = ctx.dataset_filters()
         tf = read_input(input, "featured_tf", "", str)
         # Same Venn style as Figures 1K-M: red, green, blue circles in dataset order.
-        palette = {
-            ctx.labels.get(d, d): c for d, c in zip(datasets, DTO_VENN_COLORS)
-        }
+        palette = {ctx.labels.get(d, d): c for d, c in zip(datasets, DTO_VENN_COLORS)}
         panels = []
         sets = fetch_target_sets(conn, datasets, tf, top_n, filters) if tf else {}
         if any(sets.values()):

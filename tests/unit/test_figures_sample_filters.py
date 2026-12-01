@@ -101,11 +101,8 @@ def test_binding_filter_is_applied_in_the_rank_response_and_authors_bound_querie
 
 
 def test_rank_response_excludes_the_authors_threshold_rows() -> None:
-    """
-    Rows at ``top_n = 0`` are figure 3's authors'-threshold sets, not points on the
-    rank-response curve, so figure 1 must not plot them.
-
-    """
+    """Rows at ``top_n = 0`` are figure 3's authors'-threshold sets, not points on the
+    rank-response curve, so figure 1 must not plot them."""
     conn = _conn()
     # An authors'-threshold row (top_n = 0) with a much smaller n than any cutoff.
     conn.execute(

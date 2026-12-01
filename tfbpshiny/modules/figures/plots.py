@@ -39,20 +39,21 @@ logger = logging.getLogger("shiny")
 
 #: Figure 1, rank vs. response. A percentage, padded on both sides by more than the
 #: radius of the largest marker (see ``RANK_MARKER_BASE``) so a point at 0% or 100% is
-#: drawn whole rather than clipped by the axis edge.
-#: Panel heights (px) of Figures 1B-D and 1E-G -- about 10% shorter than the 480 and 460
-#: they had (now 400 square once exported 400 wide), so the assembled figure fits a journal page -- and the margin above their
-#: plotting area, tightened so the title sits closer to the plot.
+#: drawn whole rather than clipped by the axis edge. Panel heights (px) of Figures 1B-D
+#: and 1E-G -- about 10% shorter than the 480 and 460 they had (now 400 square once
+#: exported 400 wide), so the assembled figure fits a journal page -- and the margin
+#: above their plotting area, tightened so the title sits closer to the plot.
 FIG1_PANEL_HEIGHT_B_D = 400
 FIG1_PANEL_HEIGHT_E_G = 400
 FIG1_TOP_MARGIN = 45
 FIG1_BOTTOM_MARGIN = 60
 #: Category labels slope from top left to bottom right (Figures 1E-G and 1H-J).
 FIG1_TICK_ANGLE = 30
-#: Height (px) of the Figure 2 panels (curve, weighted box, shared-targets box) and their top margin.
+#: Height (px) of the Figure 2 panels (curve, weighted box, shared-targets box) and
+#: their top margin.
 FIG2_PANEL_HEIGHT = 420
-#: Figure 2's box-plot category labels run vertically (reading bottom to top, like the y-axis
-#: title), so the panels can be narrow and the curve panel wide.
+#: Figure 2's box-plot category labels run vertically (reading bottom to top, like the
+#: y-axis title), so the panels can be narrow and the curve panel wide.
 FIG2_TICK_ANGLE = -90
 
 FIG1_RANK_RESPONSE_Y: tuple[float, float] = (-4.0, 104.0)
@@ -64,7 +65,8 @@ FIG1_RANK_RESPONSE_Y: tuple[float, float] = (-4.0, 104.0)
 #: drawn whole.
 FIG1_RANK_X: tuple[float, float] = (0.0, 108.0)
 
-#: x-axis ticks of the rank-response panels: the five top-N cutoffs the build materializes.
+#: x-axis ticks of the rank-response panels: the five top-N cutoffs the build
+#: materializes.
 FIG1_RANK_TICKS: list[int] = [10, 25, 50, 75, 100]
 
 #: Figure 2, percent responsive among top-N binding targets. A percentage, padded by
@@ -201,8 +203,8 @@ def rank_response_figure(
         at the top of the legend.
     :param title: Optional figure title.
     :param height: Pixel height.
-    :param show_legend: Draw the legend. Figure 1 shows it on the first panel only, since
-        every panel has the same four lines.
+    :param show_legend: Draw the legend. Figure 1 shows it on the first panel only,
+        since every panel has the same four lines.
     :param colors: Display label -> series colour (``dataset_colors``); a label
         without one falls back to plotly's default.
     :returns: The figure.
@@ -309,8 +311,9 @@ def method_labels(labels: list[str]) -> dict[str, str]:
     return {k: (v if counts[v] == 1 else k) for k, v in mapping.items()}
 
 
-#: Abbreviations for the dataset-pair labels of Figure 2 (4 columns of ~315 units leave no
-#: room for "Calling Cards vs ChEC-seq"): CC = Calling Cards, ZEV = the ZEV overexpression data.
+#: Abbreviations for the dataset-pair labels of Figure 2 (4 columns of ~315 units leave
+#: no room for "Calling Cards vs ChEC-seq"): CC = Calling Cards, ZEV = the ZEV
+#: overexpression data.
 _PAIR_ABBREVIATIONS = (
     ("Calling Cards", "CC"),
     ("ChEC-seq", "ChEC"),
@@ -630,7 +633,9 @@ def dto_venn_figure(
         # Circle names and region counts share one size (the title is set below).
         for text in ax.texts:
             text.set_fontsize(text_size)
-        _separate_labels(fig, ax, [t for t in (v.set_labels if v else []) if t is not None])
+        _separate_labels(
+            fig, ax, [t for t in (v.set_labels if v else []) if t is not None]
+        )
     else:
         # Circle labels sit beside their circles, so they run into each other whenever
         # two circles are close or one is small. A legend below the diagram never
@@ -837,9 +842,12 @@ def agreement_curve_figure(
     fig = go.Figure()
     colors = _pair_colors(list(df["pair"].unique()))
     short = pair_labels(list(df["pair"].unique()))
-    # Legend rows run alphabetically by the short label (CC vs ChEC, CC vs ChIP-exo, ChEC vs
-    # ChIP-exo); the lines keep their drawing order, so only the legend is reordered.
-    legend_rank = {p: r for r, p in enumerate(sorted(short, key=short.get), start=1)}
+    # Legend rows run alphabetically by the short label (CC vs ChEC, CC vs ChIP-exo,
+    # ChEC vs ChIP-exo); the lines keep their drawing order, so only the legend is
+    # reordered.
+    legend_rank = {
+        p: r for r, p in enumerate(sorted(short, key=lambda p: short[p]), start=1)
+    }
     for pair in sorted(df["pair"].unique()):
         sub = df[df["pair"] == pair].sort_values("top_n")
         fig.add_trace(
@@ -902,10 +910,10 @@ def agreement_curve_figure(
                 showgrid=False,
             )
         )
-    # No explicit width: the caller sizes it to half the row. Legend inside, since
-    # an outside one would eat a large share of that half.
-    # Top right: the curves fall from the top left. A little smaller than the tick labels
-    # so the four rows stay compact and clear of the lines.
+    # No explicit width: the caller sizes it to half the row. Legend inside, since an
+    # outside one would eat a large share of that half. Top right: the curves fall from
+    # the top left. A little smaller than the tick labels so the four rows stay compact
+    # and clear of the lines.
     legend = inside_legend()
     legend["font"]["size"] = 14
     legend["tracegroupgap"] = 0

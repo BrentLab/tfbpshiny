@@ -23,7 +23,6 @@ from tfbpshiny.modules.figures.server.shared import Shared
 from tfbpshiny.utils.figure import figure_html, matplotlib_svg_html
 from tfbpshiny.utils.perf import perf
 
-
 #: Manuscript panel letter of each perturbation dataset in Figures 1K-M; used to name
 #: the downloaded files.
 _PANEL_K_M = dict(zip(PR_ORDER, "KLM"))

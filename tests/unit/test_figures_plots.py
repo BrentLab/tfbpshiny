@@ -21,8 +21,8 @@ from tfbpshiny.modules.figures.queries import (  # noqa: E402
 )
 
 #: Stand-in for `dataset_labels()`. Every promoter variant shares its assay's
-#: base_label, which is what the colour maps are keyed on, so the 700bp Truncated and 500 bp
-#: entries of one assay deliberately map to the same string.
+#: base_label, which is what the colour maps are keyed on, so the 700bp Truncated and
+#: 500 bp entries of one assay deliberately map to the same string.
 LABELS = {
     "harbison": "2004 ChIP-chip",
     "callingcards_kang": "2026 Calling Cards",
@@ -116,8 +116,8 @@ def test_rank_response_overlapping_series_stay_visible(rank_df: pd.DataFrame) ->
     """
     Series that coincide exactly are all still distinguishable.
 
-    Markers are strictly larger the earlier a series is drawn, so each nests inside
-    the ones behind it. Lines stay solid.
+    Markers are strictly larger the earlier a series is drawn, so each nests inside the
+    ones behind it. Lines stay solid.
 
     """
     sub = rank_df[rank_df.regulator_locus_tag == "YAL001C"].copy()
@@ -699,7 +699,6 @@ def test_agreement_curve_x_axis_is_linear_from_zero() -> None:
     """The x axis is linear, ticked every 10 units, and starts at 0 -- not the smallest
     plotted cutoff (10) -- so the curve's rise from the origin isn't cropped."""
     from tfbpshiny.modules.figures.plots import (
-        FIG6_TOP_N_DTICK,
         FIG6_TOP_N_X,
         agreement_curve_figure,
     )
@@ -1189,7 +1188,11 @@ def test_bar_grid_text_labels_are_significant_over_shared_counts() -> None:
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     labels = {(t.x[0], t.text[0]) for t in fig.data}
-    assert labels == {("700bp Truncated", "5/10"), ("700bp Extended", "3/10"), ("700bp Truncated", "2/8")}
+    assert labels == {
+        ("700bp Truncated", "5/10"),
+        ("700bp Extended", "3/10"),
+        ("700bp Truncated", "2/8"),
+    }
 
 
 def test_bar_grid_skips_missing_pair() -> None:

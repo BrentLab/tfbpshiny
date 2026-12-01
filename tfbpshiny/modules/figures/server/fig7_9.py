@@ -84,8 +84,8 @@ def register_fig7_9(
 
     def _fig78_variant_cells() -> dict[str, tuple[str, str]]:
         """Figures 7/8's cells: one variant per (assay, promoter set), using each
-        assay's :func:`~tfbpshiny.datasets.figure_method` (promoter enrichment for every assay,
-        ranked by -log Poisson p-value)."""
+        assay's :func:`~tfbpshiny.datasets.figure_method` (promoter enrichment for every
+        assay, ranked by -log Poisson p-value)."""
         cells: dict[str, tuple[str, str]] = {}
         for b_primary in PROMOTER_ENRICHMENT_500BP:
             method = figure_method(b_primary)
@@ -247,7 +247,9 @@ def register_fig7_9(
                 y_title=f"% responsive in top {shared.read_top_n()}",
                 y_range=FIG7_RESPONSE_Y,
             )
-            return ui.div(figure_html(fig, filename="promoter_definitions_response_rate"))
+            return ui.div(
+                figure_html(fig, filename="promoter_definitions_response_rate")
+            )
 
     @render.ui
     def fig_method_boxes() -> ui.Tag:

@@ -169,8 +169,8 @@ def test_sidebar_promoter_set_keys_match_data_keys() -> None:
     """
     The promoter-set selector must emit the same ids the data is keyed by.
 
-    Regression guard: the selector once used display labels ("700bp Truncated") while the
-    aggregated frames were keyed by raw ids ("kang"), so every column except
+    Regression guard: the selector once used display labels ("700bp Truncated") while
+    the aggregated frames were keyed by raw ids ("kang"), so every column except
     ``500bp`` -- the one value where label and id coincide -- rendered empty.
 
     """
@@ -213,9 +213,9 @@ def test_array_dataset_is_not_a_promoter_definition() -> None:
     """
     Harbison's regions come from the microarray, not a promoter window.
 
-    Tagging it `kang` put it in the 700bp Truncated column of the promoter-definition grid and
-    implied a comparison that cannot be made: there is no signal track to re-summarise
-    over 700bp Extended/500bp/intergenic, so no variants exist or could.
+    Tagging it `kang` put it in the 700bp Truncated column of the promoter-definition
+    grid and implied a comparison that cannot be made: there is no signal track to
+    re-summarise over 700bp Extended/500bp/intergenic, so no variants exist or could.
 
     """
     index = build_binding_index(

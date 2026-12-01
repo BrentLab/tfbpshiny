@@ -152,9 +152,9 @@ def agreement_pair_select_sql(
     inside a tie the chosen subset remains arbitrary -- but it is the *same*
     arbitrary subset every run, which is what makes builds comparable.
 
-    **Duplicate probe rows are collapsed** for perturbation datasets (one row per sample,
-    regulator and target, the largest absolute effect), so each gene occurs once in a
-    top-N set.
+    **Duplicate probe rows are collapsed** for perturbation datasets (one row per
+    sample, regulator and target, the largest absolute effect), so each gene occurs once
+    in a top-N set.
 
     **Perturbation datasets are ranked by absolute effect**, so a knockout and an
     overexpression experiment are ordered by magnitude of response rather than sign and
@@ -209,13 +209,13 @@ def agreement_pair_select_sql(
     reg_clause_a = f"WHERE {' AND '.join(conditions_a)}"
     reg_clause_b = f"WHERE {' AND '.join(conditions_b)}"
 
-    # Microarray perturbation datasets (Kemmeren, Hackett, Hu/Reimand) measure some genes
-    # with several probes, so a target can appear twice in a sample. Left in, the gene
-    # could sit in a top-N list twice (the list then holds fewer than N distinct genes)
-    # and count twice in the intersection. Keep the row with the largest absolute effect,
-    # the rule ``topn.perturbation_stage_sql`` and ``topn_target_sets`` use, so every
-    # analysis treats duplicate probes the same way. Binding datasets have one row per
-    # target and are left alone.
+    # Microarray perturbation datasets (Kemmeren, Hackett, Hu/Reimand) measure some
+    # genes with several probes, so a target can appear twice in a sample. Left in, the
+    # gene could sit in a top-N list twice (the list then holds fewer than N distinct
+    # genes) and count twice in the intersection. Keep the row with the largest absolute
+    # effect, the rule ``topn.perturbation_stage_sql`` and ``topn_target_sets`` use, so
+    # every analysis treats duplicate probes the same way. Binding datasets have one row
+    # per target and are left alone.
     dedup_a = dedup_b = ""
     if comparison_type == "perturbation":
         dedup_a = (

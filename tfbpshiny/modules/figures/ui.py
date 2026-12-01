@@ -222,8 +222,8 @@ def figures_ui() -> ui.Tag:
                     " selector), for the selected TF as a Venn diagram on the left"
                     " and, on the right, the distribution across TFs of how many"
                     " targets each pair of datasets has in common. This is the raw"
-                    " overlap behind Figures 2C-E and 2H, which reports it as enrichment over"
-                    " chance, and each pair keeps its colour there."
+                    " overlap behind Figures 2C-E and 2H, which reports it as"
+                    " enrichment over chance, and each pair keeps its colour there."
                 ),
                 ui.p(
                     ui.tags.strong("Manuscript panels. "),
@@ -269,8 +269,8 @@ def figures_ui() -> ui.Tag:
                         " bp promoter-window variant (promoter enrichment for all"
                         " three assays), so series are named after the"
                         ' experimental method alone (e.g. "ChIP-exo"). A series only'
-                        " names its promoter set when it isn't 500bp -- picking 700bp Truncated,"
-                        " 700bp Extended or Intergenic below."
+                        " names its promoter set when it isn't 500bp -- picking"
+                        " 700bp Truncated, 700bp Extended or Intergenic below."
                     )
                 ),
                 ui.p(

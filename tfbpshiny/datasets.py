@@ -220,9 +220,9 @@ PROMOTER_ENRICHMENT_500BP: tuple[str, ...] = (
 #: window and all ranked by -log Poisson p-value (2026-11-30; they were ChIP-exo and
 #: ChEC-seq peak calling before, until the method comparison showed promoter enrichment
 #: ranked this way is at least as predictive of perturbation response). The authors' own
-#: peak calls remain available as the "bound" definition of the authors'-criteria figure.
-#: Figures 3 and 9 choose their own datasets, and figures 7 and 8 resolve variants per
-#: promoter set from :data:`PROMOTER_ENRICHMENT_500BP`'s primaries.
+#: peak calls remain available as the "bound" definition of the authors'-criteria
+#: figure. Figures 3 and 9 choose their own datasets, and figures 7 and 8 resolve
+#: variants per promoter set from :data:`PROMOTER_ENRICHMENT_500BP`'s primaries.
 FIGURE_MODULE_DEFAULT_BINDING_DATASETS: tuple[str, ...] = PROMOTER_ENRICHMENT_500BP
 
 #: The headline perturbation datasets, in display order.

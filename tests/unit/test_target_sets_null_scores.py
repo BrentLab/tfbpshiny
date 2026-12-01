@@ -52,11 +52,8 @@ def test_with_the_flag_only_scored_rows_are_ranked() -> None:
 
 
 def test_the_regulators_own_gene_is_never_a_target() -> None:
-    """
-    The perturbed gene is not one of its own targets, so it is left out and every
-    other target moves up a rank.
-
-    """
+    """The perturbed gene is not one of its own targets, so it is left out and every
+    other target moves up a rank."""
     conn = _conn()
     conn.execute("INSERT INTO peaks VALUES (1, 'R', 'R', 99.0)")  # best score of all
     out = _run(conn, drop_null_scores=True)

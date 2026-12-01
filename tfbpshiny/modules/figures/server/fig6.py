@@ -28,7 +28,6 @@ from tfbpshiny.utils.figure import figure_html
 from tfbpshiny.utils.inputs import read_input
 from tfbpshiny.utils.perf import perf
 
-
 #: File-name prefixes of the Figure 2 panels this section draws, by comparison type.
 #: Panels D and E are the binding box plot at half-life 10 and 50, and H the
 #: perturbation one; the perturbation curve has no panel in the manuscript.

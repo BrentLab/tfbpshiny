@@ -23,7 +23,9 @@ PROMOTER_ENRICHMENT = [
 
 
 @pytest.mark.parametrize("db", PROMOTER_ENRICHMENT)
-def test_promoter_enrichment_and_calling_cards_are_ranked_by_log_poisson_p_value(db: str) -> None:
+def test_promoter_enrichment_and_calling_cards_are_ranked_by_log_poisson_p_value(
+    db: str,
+) -> None:
     """Log scale, so it stays finite where the linear p-value underflows to 0; ascending
     because a more negative log p-value is more significant."""
     cfg = BINDING_TOPN_CONFIGS[db]
