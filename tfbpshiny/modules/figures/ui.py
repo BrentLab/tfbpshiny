@@ -73,30 +73,6 @@ def _rank_response_intro() -> ui.TagList:
                     " carry the count past N or leave it short."
                 )
             ),
-            ui.p(
-                ui.tags.strong("A line may show fewer than five points."),
-                " When many targets tie at the top, a cutoff can fall inside the"
-                " tie group without reaching its average rank, and that cutoff"
-                " then has no point; later cutoffs that include the whole group"
-                " return the same set and collapse to a single point. Calling"
-                " Cards is the usual cause: its Poisson p-values underflow to"
-                " exactly 0 for the most strongly bound targets, so those targets"
-                " are indistinguishable by rank. CBF1 is the extreme case — 87 of"
-                " its targets share a p-value of 0 (average rank 44), so the"
-                " top-10 and top-25 cutoffs have no point, and the top-50, 75 and"
-                " 100 cutoffs all return the same 87 targets and plot as one"
-                " point. Across all Calling Cards samples the median tie at the"
-                " top is only 3 targets, so most regulators are unaffected.",
-            ),
-            ui.p(
-                ui.tags.em(
-                    "This affects the underlying top-N analysis too, not just"
-                    " this figure: where a tie is large, a nominal top 25 may be"
-                    " a shorter list than the other datasets', so read that"
-                    " line's response rate as being measured over a different-"
-                    " sized set."
-                )
-            ),
         ),
     )
 
@@ -191,7 +167,7 @@ def figures_ui() -> ui.Tag:
             ui.output_ui("fig_authors_bound"),
             workspace_heading(
                 "Figure 1H-J: Percentage of TFs whose binding data show a significant"
-                " relationship with perturbation response (DTO empirical p <= 0.01)."
+                " relationship with perturbation response (DTO empirical p < 0.01)."
             ),
             sidebar_text(
                 ui.p(
@@ -428,7 +404,7 @@ def figures_ui() -> ui.Tag:
                         "TFs are the same for every box in a column: those shared"
                         " by Calling Cards, Rossi ChIP-exo, Mahendrawada ChEC-seq"
                         " and that column's perturbation dataset. The"
-                        " Responsiveness and Top N selectors above change what"
+                        " Responsiveness and Top N selectors in the sidebar change what"
                         " counts as responsive and which cutoff is shown."
                     )
                 ),
@@ -451,9 +427,8 @@ def figures_ui() -> ui.Tag:
                     ui.tags.em(
                         "DTO is not sample-filtered, top-N or responsiveness-preset"
                         " dependent. It is a fixed, pre-computed empirical test,"
-                        " the same one Figures 1H-M use. Each bar's TF population"
-                        " is whatever DTO actually tested for that specific"
-                        " (binding, perturbation) pair."
+                        " the same one Figures 1H-M use. Both bars in a cell use"
+                        " the same TFs."
                     )
                 ),
                 ui.p(

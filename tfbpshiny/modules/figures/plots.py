@@ -760,7 +760,7 @@ def authors_bound_grid(
     _warn_if_clipped(
         all_rows.get("percent_responsive"),
         FIG3A_RESPONSE_Y,
-        "Figure 3A (% responsive over authors' bound targets)",
+        "Supplemental Figure S3 (% responsive over authors' bound targets)",
         "FIG3A_RESPONSE_Y",
     )
     fig.update_yaxes(row=1, range=list(FIG3A_RESPONSE_Y))
