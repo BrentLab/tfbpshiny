@@ -11,64 +11,74 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- The Kang and Mindel promoter sets are now shown as "700bp Truncated" and "700bp
-  Extended" in dataset names, promoter-set labels, plots, descriptions and the docs.
-  Internal ids (`kang`, `mindel`, `callingcards_kang`, ...) and the HuggingFace config
-  names are unchanged. Existing materialized databases keep the old labels until rebuilt.
+- The Kang and Mindel promoter sets are now shown as "700bp Truncated" and
+  "700bp Extended" in dataset names, promoter-set labels, plots, descriptions
+  and the docs. Internal ids (`kang`, `mindel`, `callingcards_kang`, ...) and
+  the HuggingFace config names are unchanged. Existing materialized databases
+  keep the old labels until rebuilt.
 
-- The Figures tab shows a static Figure 3A-C (odds ratios by promoter definition, binding
-  method and assay) below the Figure 2 panels. The "Promoter definitions: percentage of
-  TFs that are DTO-significant" section is removed, and the last section now shows only
-  the DTO-significance grid for peak calling vs. promoter enrichment, not the response-rate
-  grid.
+- The Figures tab shows a static Figure 3A-C (odds ratios by promoter
+  definition, binding method and assay) below the Figure 2 panels. The "Promoter
+  definitions: percentage of TFs that are DTO-significant" section is removed,
+  and the last section now shows only the DTO-significance grid for peak calling
+  vs. promoter enrichment, not the response-rate grid.
 
-- URA3 (`YEL021W`) is no longer in the Calling Cards target blacklist. It is not an outlier
-  (in no TF's top 25 targets), so the blacklist is now the four loci of the project's
-  `blacklist.csv`. Existing materialized databases still exclude it until rebuilt.
+- URA3 (`YEL021W`) is no longer in the Calling Cards target blacklist. It is not
+  an outlier (in no TF's top 25 targets), so the blacklist is now the four loci
+  of the project's `blacklist.csv`. Existing materialized databases still
+  exclude it until rebuilt.
 
-- The Figures tab now draws promoter enrichment for all three assays (Calling Cards,
-  ChIP-exo, ChEC-seq; `callingcards_500bp`, `rossi_500bp`, `chec_m2025_500bp`) instead of
-  ChIP-exo and ChEC-seq peak calling, and promoter-enrichment and Calling Cards datasets
-  rank by -log Poisson p-value (`log_poisson_pval`, finite for every row) rather than the
-  enrichment score or the linear p-value. The authors' own peak calls stay as the "bound"
-  definition of the authors'-criteria figure. Precomputed DTO results already exist for
+- The Figures tab now draws promoter enrichment for all three assays (Calling
+  Cards, ChIP-exo, ChEC-seq; `callingcards_500bp`, `rossi_500bp`,
+  `chec_m2025_500bp`) instead of ChIP-exo and ChEC-seq peak calling, and
+  promoter-enrichment and Calling Cards datasets rank by -log Poisson p-value
+  (`log_poisson_pval`, finite for every row) rather than the enrichment score or
+  the linear p-value. The authors' own peak calls stay as the "bound" definition
+  of the authors'-criteria figure. Precomputed DTO results already exist for
   these datasets and rank on the same column.
 
-- Figures tab section titles carry the manuscript's figure labels (Figure 1B-D, 1E-G,
-  1H-J, 1K-M, 2A,B,F,G, 2C,D,E,H and Supplemental Figure S3) with a one-line caption, and text
-  that referred to other figures by number now uses those labels. The three
-  promoter-definition and method sections have no manuscript figure yet and are
-  titled by content. Sections 2A,B,F,G and 2C,D,E,H say which panels the default
-  settings give and how to get the rest.
+- Figures tab section titles carry the manuscript's figure labels (Figure 1B-D,
+  1E-G, 1H-J, 1K-M, 2A,B,F,G, 2C,D,E,H and Supplemental Figure S3) with a
+  one-line caption, and text that referred to other figures by number now uses
+  those labels. The three promoter-definition and method sections have no
+  manuscript figure yet and are titled by content. Sections 2A,B,F,G and
+  2C,D,E,H say which panels the default settings give and how to get the rest.
   Downloaded figure files are named to match (`Fig1B_rank_response_...`,
-  `Fig1E_top10_responsive_...`, `FigS3_authors_bound`, `Fig1H-J_dto_significance`,
-  `Fig1K_dto_venn_...`, `Fig2A_venn_...`, `Fig2B_shared_targets_...` (`Fig2F`/`Fig2G` for
-  perturbation at Top N 10/50), `Fig2C_agreement_curve_...`, `Fig2D-E_agreement_weighted_...`,
-  `Fig2H_agreement_weighted_perturbation_...`), and the three
-  unnumbered sections by content (`promoter_definitions_...`, `peak_vs_enrichment_...`).
-- The Figures tab's Top N selector now starts at 10 (`FIGURES_DEFAULT_TOP_N`); the
-  other pages keep 25. Text and axis labels that name the cutoff write it as a capital
-  N ("top-N", "(N)", hover "N=").
-- The Venn diagrams of Figures 1K-M and 2A share the manuscript's style: red, green and
-  blue circles (instead of the per-dataset colours), each circle's name beside it (method
-  only, no year; the panel titles keep it) instead of a colour key below, and one larger
-  text size throughout.
-- Plotly panel titles are centred over the plot instead of flush left, and per-TF panel titles use a
-  colon ("2014 TFKO: GZF3 (YJL110C)") instead of a long dash; all-TFs titles keep the dash.
-- Panel type sizes: titles 20, axis labels 18, tick labels 16. The DTO-bar subplot titles and the
-  Venn titles (1K-M, 2A) are 20 (they were 16 and 16.25), the Venn names and counts are 16, and
-  Supplemental Figure S3's subplot titles are 20.
-- Figure 1: B-D titles name the TF by symbol only (no locus tag) and only the first panel draws the legend
-  (size 16); H-J subplot titles are the dataset name, their category labels drop the year and slope like
-  E-G's (30 degrees); the remaining " — " in panel titles (all-TFs boxes, S3) became a colon.
-- Figure 2 panels: dataset-pair labels are abbreviated (CC = Calling Cards, ZEV = the overexpression
-  data; ChIP-exo and ChEC stay spelled out) and run vertically, titles are short ("Binding: all TFs", the n is dropped) and centred
-  over the plot, the curve's x ticks step by 50 and its legend (size 14, compact) sits top right, and the
-  panels are 420 high. Figure 2A's Venn is drawn smaller.
-- Figure 2C's legend lists the pairs alphabetically by their short label (CC vs ChEC, CC vs ChIP-exo,
-  ChEC vs ChIP-exo); the lines keep their drawing order and colours.
-- The Figures tab's TF selector is labelled "Selected TF" (it was "Featured TF"), and the
-  titles and descriptions that name it say "selected TF".
+  `Fig1E_top10_responsive_...`, `FigS3_authors_bound`,
+  `Fig1H-J_dto_significance`, `Fig1K_dto_venn_...`, `Fig2A_venn_...`,
+  `Fig2B_shared_targets_...` (`Fig2F`/`Fig2G` for perturbation at Top N 10/50),
+  `Fig2C_agreement_curve_...`, `Fig2D-E_agreement_weighted_...`,
+  `Fig2H_agreement_weighted_perturbation_...`), and the three unnumbered
+  sections by content (`promoter_definitions_...`, `peak_vs_enrichment_...`).
+- The Figures tab's Top N selector now starts at 10 (`FIGURES_DEFAULT_TOP_N`);
+  the other pages keep 25. Text and axis labels that name the cutoff write it as
+  a capital N ("top-N", "(N)", hover "N=").
+- The Venn diagrams of Figures 1K-M and 2A share the manuscript's style: red,
+  green and blue circles (instead of the per-dataset colours), each circle's
+  name beside it (method only, no year; the panel titles keep it) instead of a
+  colour key below, and one larger text size throughout.
+- Plotly panel titles are centred over the plot instead of flush left, and
+  per-TF panel titles use a colon ("2014 TFKO: GZF3 (YJL110C)") instead of a
+  long dash; all-TFs titles keep the dash.
+- Panel type sizes: titles 20, axis labels 18, tick labels 16. The DTO-bar
+  subplot titles and the Venn titles (1K-M, 2A) are 20 (they were 16 and 16.25),
+  the Venn names and counts are 16, and Supplemental Figure S3's subplot titles
+  are 20.
+- Figure 1: B-D titles name the TF by symbol only (no locus tag) and only the
+  first panel draws the legend (size 16); H-J subplot titles are the dataset
+  name, their category labels drop the year and slope like E-G's (30 degrees);
+  the remaining " — " in panel titles (all-TFs boxes, S3) became a colon.
+- Figure 2 panels: dataset-pair labels are abbreviated (CC = Calling Cards, ZEV
+  = the overexpression data; ChIP-exo and ChEC stay spelled out) and run
+  vertically, titles are short ("Binding: all TFs", the n is dropped) and
+  centred over the plot, the curve's x ticks step by 50 and its legend (size 14,
+  compact) sits top right, and the panels are 420 high. Figure 2A's Venn is
+  drawn smaller.
+- Figure 2C's legend lists the pairs alphabetically by their short label (CC vs
+  ChEC, CC vs ChIP-exo, ChEC vs ChIP-exo); the lines keep their drawing order
+  and colours.
+- The Figures tab's TF selector is labelled "Selected TF" (it was "Featured
+  TF"), and the titles and descriptions that name it say "selected TF".
 - **Rebuild required for figure 10.** ChIP-exo and ChEC-seq use peak calling
   instead of promoter enrichment on the Figures page, still over the 500bp
   promoter set (`rossi_peaks_500bp`, `chec_m2025_peaks_500bp`; Calling Cards
@@ -129,14 +139,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   computed from it changes on rebuild. The `responsive` column was removed from
   every perturbation dataset. The app never read it, so only
   `dataset_column_metadata` loses rows.
-- Figure 3 is a scrolling window, three perturbation datasets visible at a time with
-  panels as wide as figure 1's; each panel keeps its own y axis.
+- Figure 3 is a scrolling window, three perturbation datasets visible at a time
+  with panels as wide as figure 1's; each panel keeps its own y axis.
 - Figure 1's axes run from -2 to 102 on y and 0 to 102 on x, so a point at 0%,
   100% or n = 100 is not cut off by the edge.
-- Figure 3A's y axis runs from -2 to 102 so points at 0% and 100% are not cut off.
-  The Venn diagrams (figures 4, 5 and 10) name their sets in a legend under the
-  diagram instead of beside each circle, where the labels ran into each other when
-  circles sat close together or did not overlap.
+- Figure 3A's y axis runs from -2 to 102 so points at 0% and 100% are not cut
+  off. The Venn diagrams (figures 4, 5 and 10) name their sets in a legend under
+  the diagram instead of beside each circle, where the labels ran into each
+  other when circles sat close together or did not overlap.
 - **Rebuild required.** `Stringent` responsiveness is one rule for every
   perturbation dataset: `|effect| > 0.77` (log2(1.7)) and `pvalue <= 0.05`, each
   on the dataset's own effect and p-value column (`padj` for Degron). Datasets
@@ -152,16 +162,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   default (glucose, 30) for all 197 samples, so the filter modal's narrowing of
   conditions by carbon source or temperature had nothing to act on. The
   galactose induction is "raffinose, galactose", the raffinose control
-  "raffinose" and the heat shock 37; every other condition is glucose at 30.
-  The collection config maps them as `field: condition` plus
+  "raffinose" and the heat shock 37; every other condition is glucose at 30. The
+  collection config maps them as `field: condition` plus
   `media.carbon_source.compound` / `temperature_celsius`, like Harbison, which
   labretriever 1.1.5 resolves with the documented precedence (field-level, then
-  config-level, then top-level `experimental_conditions`). The minimum version is
-  now `labretriever ^1.1.5` in `pyproject.toml` and in the requirements file the
-  Dataset selection export writes. The database holds the same ChEC-seq values as
-  the earlier workaround produced. The same labretriever fix corrects Harbison
-  `Temperature`, which was 37 for all 352 samples and is now 30 for the 346 that
-  are not the heat shock.
+  config-level, then top-level `experimental_conditions`). The minimum version
+  is now `labretriever ^1.1.5` in `pyproject.toml` and in the requirements file
+  the Dataset selection export writes. The database holds the same ChEC-seq
+  values as the earlier workaround produced. The same labretriever fix corrects
+  Harbison `Temperature`, which was 37 for all 352 samples and is now 30 for the
+  346 that are not the heat shock.
 - `FIELD_TYPE_OVERRIDES` is defined once, in `utils/vdb_init.py`; the Dataset
   selection modules had imported two identical copies. The `temperature_celsius`
   entry, which matched no column, is removed. `docs/development.md` and
@@ -217,13 +227,13 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   `repo;config;` prefix and joining with `LIKE`. The build stamps
   `tfbpshiny.datasets.SCHEMA_VERSION` into a new `schema_version` table; the app
   shows a banner on every page, and the figures refuse to draw, when the stamp
-  does not match. Verified by rebuilding and fingerprinting every table: identical
-  to the previous build on the original columns.
+  does not match. Verified by rebuilding and fingerprinting every table:
+  identical to the previous build on the original columns.
 - Per-dataset facts are declared once, in `tfbpshiny/datasets.py` (measurement
   columns, promoter-set and method levels, top-N choices, preset names, gene
-  universe, DTO threshold, schema version). The Comparison and Figures pages build
-  their choice lists from it; the figures' promoter-set and method axis labels
-  come from the `promoter_sets` / `binding_methods` tables.
+  universe, DTO threshold, schema version). The Comparison and Figures pages
+  build their choice lists from it; the figures' promoter-set and method axis
+  labels come from the `promoter_sets` / `binding_methods` tables.
 - The two Calling Cards / Harbison authors'-threshold generators are one
   `materialize/comparison/authors_bound.py` driven by `AuthorsBoundConfig`; the
   materializer's public names are `exec_static`, `vdb_to_table`, `stage_topn`,
@@ -232,15 +242,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   `_HARBISON_DEDUP_CTE`) are removed; import the public names.
 - The Comparison and Figures workspace servers are split into one file per tab
   or figure under `server/`, wired from a thin `workspace.py`; output ids are
-  unchanged and an end-to-end render snapshot (`tests/e2e/test_outputs_render.py`)
-  is identical before and after.
-- Materialize internals, with the database unchanged: `build_method_promoter_panel`
-  receives the expanded default filters once per build rather than recomputing
-  them for every cell; `vdb._conn` is touched only by `_stage_table` and
-  `_drop_table`; CLI arguments are read directly; and `target_sets_select_sql`
-  takes `drop_null_scores`, so a dense peak dataset added to figure 10 would not
-  pad its sets with no-peak promoters. `dto_venn_figure` returns
-  `(figure, proportional)` instead of setting an attribute on the figure.
+  unchanged and an end-to-end render snapshot
+  (`tests/e2e/test_outputs_render.py`) is identical before and after.
+- Materialize internals, with the database unchanged:
+  `build_method_promoter_panel` receives the expanded default filters once per
+  build rather than recomputing them for every cell; `vdb._conn` is touched only
+  by `_stage_table` and `_drop_table`; CLI arguments are read directly; and
+  `target_sets_select_sql` takes `drop_null_scores`, so a dense peak dataset
+  added to figure 10 would not pad its sets with no-peak promoters.
+  `dto_venn_figure` returns `(figure, proportional)` instead of setting an
+  attribute on the figure.
 - Tests: `test_figures.py` is split into `test_figures_plots.py`,
   `test_figures_queries.py` and `test_figures_fig10.py`. The per-variant top-N
   query used as the oracle for the staged builder lives in
@@ -520,16 +531,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   keyed by `rossi` / `chec_m2025` but looked up with the primary
   (`rossi_500bp`), so it always showed the generic fallback after the 500bp
   primaries change. It now reads the primary's `peak_calling_note` tag.
-- Six samples (three per Hughes dataset: YIL101C, YER161C, YKL109W) were silently
-  dropped from `hughes_knockout_meta` / `hughes_overexpression_meta` because the
-  materializer discarded any row containing a NULL (their `found_domain` is
-  NULL). Only the `correlations` writer drops NaN rows now; the samples are back,
-  `sample_regulator` gains six rows, and the Hughes method x promoter-set fits
-  gain one regulator.
+- Six samples (three per Hughes dataset: YIL101C, YER161C, YKL109W) were
+  silently dropped from `hughes_knockout_meta` / `hughes_overexpression_meta`
+  because the materializer discarded any row containing a NULL (their
+  `found_domain` is NULL). Only the `correlations` writer drops NaN rows now;
+  the samples are back, `sample_regulator` gains six rows, and the Hughes method
+  x promoter-set fits gain one regulator.
 - Shiny inputs are read through one `utils.inputs.read_input`, which falls back
   to the default only for an input the client has not sent yet (or a value the
-  cast rejects); the sixteen `try/except Exception` readers it replaces also
-  hid real errors. The Comparison queries log a DB error instead of swallowing it.
+  cast rejects); the sixteen `try/except Exception` readers it replaces also hid
+  real errors. The Comparison queries log a DB error instead of swallowing it.
 
 - **Default dataset filters now reach every variant of a dataset.** A filter set
   on the selection tab (or by default) is applied to the dataset's promoter-set
@@ -606,16 +617,17 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Added
 
 - `scripts/snapshot_db.py`, `scripts/diff_snapshots.py` and
-  `scripts/snapshot_queries.py`: fingerprint every table of a build and the output
-  of every read-side query under the default inputs, so a rebuild or a refactor
-  can be diffed against a baseline.
+  `scripts/snapshot_queries.py`: fingerprint every table of a build and the
+  output of every read-side query under the default inputs, so a rebuild or a
+  refactor can be diffed against a baseline.
 - `components.sidebar_text`; every `empty-state` and `sidebar-text` div goes
   through `components.py` as CLAUDE.md required.
 
-- **Figure 10, "Targets shared between datasets"**: for each comparison type, the
-  featured TF's Venn diagram of the targets each dataset ranks in its top N (left)
-  beside the distribution across TFs of how many targets each dataset pair has in
-  common (right), at the sidebar's Top N. Pair colours match figure 6.
+- **Figure 10, "Targets shared between datasets"**: for each comparison type,
+  the featured TF's Venn diagram of the targets each dataset ranks in its top N
+  (left) beside the distribution across TFs of how many targets each dataset
+  pair has in common (right), at the sidebar's Top N. Pair colours match figure
+  6.
 - New `topn_target_sets` table (`materialize/comparison/target_sets.py`): each
   sample's ranked top-100 targets per regulator for the six datasets figure 10
   uses, with duplicate-probe rows collapsed first (Kemmeren and Hackett measure
@@ -727,11 +739,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - `tfbpshiny/deprecated/` (4,400 lines that no longer imported), the
   `modules/binding` and `modules/perturbation` `queries.py` shims,
   `utils/sample_conditions.py`, the legacy per-variant top-N path and its
-  `--legacy-topn` flag (its SQL survives only as the test oracle), `fetch_dto_pvalues`,
-  the `has_top_n` / `table_exists` / `warn_if_stale_topn_schema` probes, and four
-  component factories with no caller. `docs/development.md` and
-  `docs/sql_operations.md` are rewritten to describe the materialize-then-read
-  architecture; the `page_test.py` requirement is dropped.
+  `--legacy-topn` flag (its SQL survives only as the test oracle),
+  `fetch_dto_pvalues`, the `has_top_n` / `table_exists` /
+  `warn_if_stale_topn_schema` probes, and four component factories with no
+  caller. `docs/development.md` and `docs/sql_operations.md` are rewritten to
+  describe the materialize-then-read architecture; the `page_test.py`
+  requirement is dropped.
 
 - The `criteria` column on `topn_results`, and with it every row scored from a
   perturbation dataset's own `responsive` boolean. That column is deprecated
@@ -757,15 +770,15 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- Deferred the startup data materialization to a background task so the app becomes
-  interactive in a few seconds instead of blocking ~30-57s on every cold start.
-  Data-querying tabs show an "optimizing" banner and unlock automatically once the
-  background materialization completes; queries are gated until then to keep the
-  shared DuckDB connection single-threaded.
+- Deferred the startup data materialization to a background task so the app
+  becomes interactive in a few seconds instead of blocking ~30-57s on every cold
+  start. Data-querying tabs show an "optimizing" banner and unlock automatically
+  once the background materialization completes; queries are gated until then to
+  keep the shared DuckDB connection single-threaded.
 - Made startup loading banners report accurate cold-start times (up to ~10s for
   initial load, up to ~50s for the background optimization step).
-- Moved production (EC2/Docker) and shinyapps.io deployment instructions out of the
-  README into `docs/development.md`; the default log level is now `WARNING`.
+- Moved production (EC2/Docker) and shinyapps.io deployment instructions out of
+  the README into `docs/development.md`; the default log level is now `WARNING`.
 
 ### Removed
 
@@ -773,8 +786,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
-- Diagonal cell sample count in the dataset matrix now reports the total row count
-  rather than the distinct sample count.
+- Diagonal cell sample count in the dataset matrix now reports the total row
+  count rather than the distinct sample count.
 - Corrected the end-to-end navigation test selectors to match the current UI.
 - Packaging fix so `configure_logger` resolves when installed from PyPI/GitHub.
 
@@ -789,21 +802,24 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Added
 
 - Initial public release of TFBPShiny.
-- Dashboard interface for exploring transcription factor binding and perturbation
-  data from the Brent Lab yeast collection.
-- Dataset Selection module with filter controls for binding and perturbation datasets.
+- Dashboard interface for exploring transcription factor binding and
+  perturbation data from the Brent Lab yeast collection.
+- Dataset Selection module with filter controls for binding and perturbation
+  datasets.
 - Binding module with correlation and scatter visualizations.
 - Perturbation module with correlation and scatter visualizations.
-- Comparison module with three subtabs: Compare Datasets (binding vs. perturbation
-  matrix), Compare Promoter Definitions (enrichment scores across four promoter sets:
-  Kang, Mindel, 500bp, Intergenic), and Compare Analysis Methods (promoter enrichment
-  vs. original peaks for ChIP-exo and ChEC-seq datasets).
-- `python -m tfbpshiny launch` CLI entry point: downloads the HuggingFace dataset
-  cache on first run and serves the app on subsequent runs from the same directory.
-  Supports `--cache-dir`, `--skip-initialize`, `--no-materialize`, `--port`, `--host`,
-  and `--debug` flags.
-- Projected in-memory materialization of dataset views at startup for improved query
-  performance; disabled via `--no-materialize` or `TFBPSHINY_MATERIALIZE=0`.
+- Comparison module with three subtabs: Compare Datasets (binding vs.
+  perturbation matrix), Compare Promoter Definitions (enrichment scores across
+  four promoter sets: Kang, Mindel, 500bp, Intergenic), and Compare Analysis
+  Methods (promoter enrichment vs. original peaks for ChIP-exo and ChEC-seq
+  datasets).
+- `python -m tfbpshiny launch` CLI entry point: downloads the HuggingFace
+  dataset cache on first run and serves the app on subsequent runs from the same
+  directory. Supports `--cache-dir`, `--skip-initialize`, `--no-materialize`,
+  `--port`, `--host`, and `--debug` flags.
+- Projected in-memory materialization of dataset views at startup for improved
+  query performance; disabled via `--no-materialize` or
+  `TFBPSHINY_MATERIALIZE=0`.
 - Docker Compose production stack with Traefik reverse proxy and AWS CloudWatch
   logging.
 - shinyapps.io deployment support via `shinyapps_entry.py`.
