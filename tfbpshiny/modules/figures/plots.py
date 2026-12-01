@@ -630,7 +630,9 @@ def dto_venn_figure(
         # Circle names and region counts share one size (the title is set below).
         for text in ax.texts:
             text.set_fontsize(text_size)
-        _separate_labels(fig, ax, [t for t in (v.set_labels if v else []) if t is not None])
+        _separate_labels(
+            fig, ax, [t for t in (v.set_labels if v else []) if t is not None]
+        )
     else:
         # Circle labels sit beside their circles, so they run into each other whenever
         # two circles are close or one is small. A legend below the diagram never

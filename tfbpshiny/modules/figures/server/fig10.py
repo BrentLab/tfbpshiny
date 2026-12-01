@@ -90,9 +90,7 @@ def register_fig10(
         filters = ctx.dataset_filters()
         tf = read_input(input, "featured_tf", "", str)
         # Same Venn style as Figures 1K-M: red, green, blue circles in dataset order.
-        palette = {
-            ctx.labels.get(d, d): c for d, c in zip(datasets, DTO_VENN_COLORS)
-        }
+        palette = {ctx.labels.get(d, d): c for d, c in zip(datasets, DTO_VENN_COLORS)}
         panels = []
         sets = fetch_target_sets(conn, datasets, tf, top_n, filters) if tf else {}
         if any(sets.values()):

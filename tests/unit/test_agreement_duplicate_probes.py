@@ -16,10 +16,15 @@ from tfbpshiny.materialize.comparison.agreement import agreement_pair_select_sql
 
 
 def _conn() -> duckdb.DuckDBPyConnection:
-    """Regulator R in sample 1. Dataset ``pert_a`` measures T0 with two probes (effects
+    """
+    Regulator R in sample 1.
+
+    Dataset ``pert_a`` measures T0 with two probes (effects
     5 and 4.5) and T1-T4 once. ``pert_b`` has T0 (strongest), T7 and T8 once, then T1-T4
     weaker. With duplicates kept, a's top 3 is T0, T0, T1 and meets b's top 3 (T0, T7,
-    T8) twice. Collapsed, a's top 3 is T0, T1, T2 and the overlap is one gene."""
+    T8) twice. Collapsed, a's top 3 is T0, T1, T2 and the overlap is one gene.
+
+    """
     conn = duckdb.connect()
     for view in ("pert_a", "pert_b"):
         conn.execute(
@@ -62,7 +67,9 @@ def _run(comparison_type: str) -> pd.DataFrame:
 def test_perturbation_duplicate_probe_counts_once() -> None:
     out = _run("perturbation")
     assert int(out["n_a"].iloc[0]) == 3
-    assert int(out["n_intersect"].iloc[0]) == 1  # T0 only; 2 if its second probe counted
+    assert (
+        int(out["n_intersect"].iloc[0]) == 1
+    )  # T0 only; 2 if its second probe counted
 
 
 def test_binding_comparison_is_left_alone() -> None:

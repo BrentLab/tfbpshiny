@@ -109,8 +109,10 @@ def test_ties_among_scored_rows_break_by_target_locus_tag() -> None:
 
 def test_the_regulators_own_gene_is_excluded_from_both_rankings() -> None:
     """
-    The perturbed gene is not one of its own targets. Here it scores best on both
-    sides, so counting it would add a spurious shared target to every set.
+    The perturbed gene is not one of its own targets.
+
+    Here it scores best on both sides, so counting it would add a spurious shared target
+    to every set.
 
     """
     conn = _conn()

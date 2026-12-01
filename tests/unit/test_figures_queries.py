@@ -200,7 +200,8 @@ def test_default_selection_is_500bp_figure_datasets() -> None:
     """
     The headline view compares assays on one promoter definition.
 
-    Using each assay's primary instead would have silently compared them on 700bp Truncated.
+    Using each assay's primary instead would have silently compared them on 700bp
+    Truncated.
 
     """
     from tfbpshiny.modules.figures.queries import AGREEMENT_DEFAULT_BINDING

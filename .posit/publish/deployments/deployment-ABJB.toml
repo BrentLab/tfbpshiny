@@ -212,4 +212,3 @@ product_type = "connect_cloud"
 
 [configuration.python]
 version = "3.12"
-

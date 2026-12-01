@@ -116,8 +116,8 @@ def test_rank_response_overlapping_series_stay_visible(rank_df: pd.DataFrame) ->
     """
     Series that coincide exactly are all still distinguishable.
 
-    Markers are strictly larger the earlier a series is drawn, so each nests inside
-    the ones behind it. Lines stay solid.
+    Markers are strictly larger the earlier a series is drawn, so each nests inside the
+    ones behind it. Lines stay solid.
 
     """
     sub = rank_df[rank_df.regulator_locus_tag == "YAL001C"].copy()
@@ -1189,7 +1189,11 @@ def test_bar_grid_text_labels_are_significant_over_shared_counts() -> None:
         {"kang": "#377EB8", "mindel": "#4DAF4A"},
     )
     labels = {(t.x[0], t.text[0]) for t in fig.data}
-    assert labels == {("700bp Truncated", "5/10"), ("700bp Extended", "3/10"), ("700bp Truncated", "2/8")}
+    assert labels == {
+        ("700bp Truncated", "5/10"),
+        ("700bp Extended", "3/10"),
+        ("700bp Truncated", "2/8"),
+    }
 
 
 def test_bar_grid_skips_missing_pair() -> None:

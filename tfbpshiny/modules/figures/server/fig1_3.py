@@ -87,7 +87,9 @@ def register_fig1_3(
                 )
                 panels.append(
                     ui.div(
-                        figure_html(fig, filename=f"Fig1{_PANEL_B_D[p]}_rank_response_{p}_{tf}"),
+                        figure_html(
+                            fig, filename=f"Fig1{_PANEL_B_D[p]}_rank_response_{p}_{tf}"
+                        ),
                         style=PANEL_WIDTH,
                     )
                 )
@@ -134,7 +136,10 @@ def register_fig1_3(
                 )
                 panels.append(
                     ui.div(
-                        figure_html(fig, filename=f"Fig1{_PANEL_E_G[p]}_top{top_n}_responsive_{p}"),
+                        figure_html(
+                            fig,
+                            filename=f"Fig1{_PANEL_E_G[p]}_top{top_n}_responsive_{p}",
+                        ),
                         style=PANEL_WIDTH,
                     )
                 )
