@@ -11,6 +11,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- URA3 (`YEL021W`) is no longer in the Calling Cards target blacklist. It is not an outlier
+  (in no TF's top 25 targets), so the blacklist is now the four loci of the project's
+  `blacklist.csv`. Existing materialized databases still exclude it until rebuilt.
+
 - The Figures tab now draws promoter enrichment for all three assays (Calling Cards,
   ChIP-exo, ChEC-seq; `callingcards_500bp`, `rossi_500bp`, `chec_m2025_500bp`) instead of
   ChIP-exo and ChEC-seq peak calling, and promoter-enrichment and Calling Cards datasets

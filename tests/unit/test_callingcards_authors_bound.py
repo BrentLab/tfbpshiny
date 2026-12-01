@@ -119,7 +119,7 @@ def test_threshold_is_a_single_named_constant() -> None:
 
 
 def test_blacklisted_targets_are_excluded() -> None:
-    """The five CC_TARGET_BLACKLIST loci must never count as bound, even if scored."""
+    """The four CC_TARGET_BLACKLIST loci must never count as bound, even if scored."""
     from tfbpshiny.materialize.comparison.topn import CC_TARGET_BLACKLIST
 
     conn = _synthetic_conn()

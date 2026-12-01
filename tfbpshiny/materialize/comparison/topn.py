@@ -24,7 +24,6 @@ CC_TARGET_BLACKLIST: tuple[str, ...] = (
     "YOR202W",
     "YOR203W",
     "YCL018W",
-    "YEL021W",
 )
 
 #: Harbison dedup CTE: aggregate to one row per (binding_sample, regulator, target)

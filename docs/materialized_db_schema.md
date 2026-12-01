@@ -430,7 +430,7 @@ CREATE TABLE topn_results (
 
 - Self-interactions (regulator equals target) are excluded.
 - The Calling Cards target blacklist (`YOR201C`, `YOR202W`, `YOR203W`,
-  `YCL018W`, `YEL021W`) is applied during the build; it is
+  `YCL018W`) is applied during the build; it is
   `CC_TARGET_BLACKLIST` in `materialize/comparison/topn.py`.
 - **Ties: a tie group is in the top N only if its average rank is within N.**
   A group spanning ranks a..b has average rank (a+b)/2. A large tie group
