@@ -10,8 +10,8 @@ id = "01a120d2-d9fe-6c02-01bb-20aa7e46f40c"
 dashboard_url = "https://connect.posit.cloud/michaelbrent/content/01a120d2-d9fe-6c02-01bb-20aa7e46f40c"
 direct_url = "https://01a120d2-d9fe-6c02-01bb-20aa7e46f40c.share.connect.posit.cloud"
 logs_url = "https://connect.posit.cloud/michaelbrent/content/01a120d2-d9fe-6c02-01bb-20aa7e46f40c/history"
-deployed_at = "2026-10-09T13:41:18.528Z"
-bundle_id = "01a120e5-3c9c-3ab7-eb4c-6a50c7197ac7"
+deployed_at = "2026-12-01T14:01:06.720Z"
+bundle_id = "01a231e8-694a-d104-1f66-7cde764cd71c"
 files = [
     "brentlab_yeast.duckdb",
     "requirements.txt",
@@ -212,3 +212,4 @@ product_type = "connect_cloud"
 
 [configuration.python]
 version = "3.12"
+
