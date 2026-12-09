@@ -90,8 +90,8 @@ poetry run playwright install chromium
 
 The app loads Plotly from a local bundle (`tfbpshiny/www/plotly-3.5.0.min.js`)
 rather than a CDN to avoid race conditions when multiple outputs initialize
-simultaneously. This file is gitignored due to its size (~4.8 MB). After
-cloning, download it once:
+simultaneously. This file is gitignored due to its size (~4.8 MB) and is added
+to the PyPI wheel at publish time. After cloning, download it once:
 
 ```bash
 curl -fsSL https://cdn.plot.ly/plotly-3.5.0.min.js \

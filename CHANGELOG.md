@@ -9,6 +9,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+---
+
+## [1.3.0] - 2026-12-09
+
 ### Changed
 
 - The Kang and Mindel promoter sets are now shown as "700bp Truncated" and
@@ -103,6 +107,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- The wheel on PyPI now contains the bundled Plotly JS
+  (`tfbpshiny/www/plotly-3.5.0.min.js`). The file is gitignored, so earlier
+  releases omitted it and a `pip install` copy could not draw any figure. The
+  publish workflow downloads it before building and `pyproject.toml` lists it
+  as an explicit include.
 - **Rebuild required for figures 6 and 10.** A regulator's own gene is
   excluded from the top-N rankings behind figure 6 (`topn_agreement`) and
   figure 10 (`topn_target_sets`). It is the perturbed gene in a perturbation

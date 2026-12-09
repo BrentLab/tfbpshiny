@@ -14,6 +14,11 @@ jobs:
           python-version: "3.11"
       - name: Install Poetry
         run: pip install poetry
+      - name: Download the bundled Plotly JS (gitignored, but shipped in the wheel)
+        run: |
+          curl -fsSL https://cdn.plot.ly/plotly-3.5.0.min.js \
+              -o tfbpshiny/www/plotly-3.5.0.min.js
+          test -s tfbpshiny/www/plotly-3.5.0.min.js
       - name: Build package
         run: poetry build
       - uses: actions/upload-artifact@v4
