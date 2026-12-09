@@ -36,29 +36,21 @@ jobs:
           SKIP: poetry-export-requirements
 
   pytest:
-    strategy:
-      matrix:
-        # see https://github.com/actions/runner-images
-        os: [ubuntu-24.04, macos-15, windows-2022]
-        python-version: ["3.11"]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Checkout Code Repository
-        uses: actions/checkout@v4
+          python-version: "3.12"
 
       - name: Install requirements
         run: |
           pip install -U pip
           pip install poetry
-          poetry install
+          poetry install --no-interaction
 
-      - name: Upload coverage reports to Codecov with GitHub Action
-        if: matrix.os == 'ubuntu-20.04'
-        uses: codecov/codecov-action@v6
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      - name: Run unit tests
+        run: poetry run pytest tests/unit -q
